@@ -1,15 +1,15 @@
-"use client";
-import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { cn } from "@/lib/utils";
+'use client';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { cn } from '@/lib/utils';
 
 export const FlipWords = ({
 	words,
-	duration = 3000,
+	duration,
 	className,
 }: {
 	words: string[];
-	duration?: number;
+	duration: number;
 	className?: string;
 }) => {
 	const [currentWord, setCurrentWord] = useState(words[0]);
@@ -45,7 +45,7 @@ export const FlipWords = ({
 					y: 0,
 				}}
 				transition={{
-					type: "spring",
+					type: 'spring',
 					stiffness: 100,
 					damping: 10,
 				}}
@@ -54,43 +54,77 @@ export const FlipWords = ({
 					y: -30,
 					x: 15,
 					scale: 0.98,
-					position: "absolute",
+					position: 'absolute',
 				}}
 				className={cn(
-					"z-10 inline-block relative text-left text-neutral-900 dark:text-neutral-100 px-2 whitespace-nowrap",
-					className
+					'z-10 inline-block relative text-left text-neutral-900 dark:text-neutral-100 px-2 whitespace-nowrap',
+					className,
 				)}
 				key={currentWord}
 			>
 				{/* edit suggested by Sajal: https://x.com/DewanganSajal */}
-				{currentWord.split(" ").map((word, wordIndex) => (
-					<motion.span
-						key={word + wordIndex}
-						initial={{ opacity: 0, y: 10 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{
-							delay: wordIndex * 0.3,
-							duration: 0.3,
-						}}
-						className="inline-block whitespace-nowrap"
-					>
-						{word.split("").map((letter, letterIndex) => (
-							<motion.span
-								key={word + letterIndex}
-								initial={{ opacity: 0, y: 10 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{
-									delay: wordIndex * 0.3 + letterIndex * 0.05,
-									duration: 0.2,
-								}}
-								className="inline-block"
-							>
-								{letter}
-							</motion.span>
-						))}
-						<span className="inline-block">&nbsp;</span>
-					</motion.span>
-				))}
+				{currentWord
+					.split(' ')
+					.map((word, wordIndex) => (
+						<motion.span
+							key={word + wordIndex}
+							initial={{
+								opacity: 0,
+								y: 10,
+							}}
+							animate={{
+								opacity: 1,
+								y: 0,
+							}}
+							transition={{
+								delay:
+									wordIndex *
+									0.3,
+								duration: 0.3,
+							}}
+							className='inline-block whitespace-nowrap'
+						>
+							{word
+								.split('')
+								.map(
+									(
+										letter,
+										letterIndex,
+									) => (
+										<motion.span
+											key={
+												word +
+												letterIndex
+											}
+											initial={{
+												opacity: 0,
+												y: 10,
+											}}
+											animate={{
+												opacity: 1,
+												y: 0,
+											}}
+											transition={{
+												delay:
+													wordIndex *
+														0.3 +
+													letterIndex *
+														0.05,
+												duration: 0.2,
+											}}
+											className='inline-block'
+										>
+											{
+												letter
+											}
+										</motion.span>
+									),
+								)}
+							<span className='inline-block'>
+								&nbsp;
+							</span>
+						</motion.span>
+					))}
 			</motion.div>
 		</AnimatePresence>
 	);
