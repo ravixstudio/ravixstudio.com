@@ -65,7 +65,12 @@ export default function KeyToneArticle() {
 						<ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
 							{article.links.map((link) => (
 								<li key={link.url}>
-									<a href={link.url} className="text-blue-300 underline underline-offset-4 hover:text-white">{link.label}</a>
+									<a
+										href={link.url}
+										className={`underline underline-offset-4 hover:text-white ${link.primary ? "font-medium text-blue-300" : "text-neutral-300"}`}
+									>
+										{link.label}
+									</a>
 								</li>
 							))}
 						</ul>

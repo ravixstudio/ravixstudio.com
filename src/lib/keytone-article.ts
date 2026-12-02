@@ -95,7 +95,8 @@ voice.scheduleBuffer(variants[i], at: nil, options: .interrupts)`,
 	] satisfies readonly Section[],
 	closing: "If you’re building a product where these details matter, we’d be happy to talk about working together.",
 	links: [
-		{ label: "Talk to Ravix Studio", url: "https://x.com/ravixstudio" },
+		{ label: "Work with Ravix Studio", url: "mailto:hey@ravixstudio.com", primary: true },
+		{ label: "Find us on X", url: "https://x.com/ravixstudio" },
 		{ label: "Try KeyTone for Mac", url: "https://keytone.ravixstudio.com/" },
 	],
 };
