@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 import { LogoFullLight } from '@/components/icons';
 import { Button } from '../components/ui/button';
@@ -439,6 +440,11 @@ export default function Home() {
 			</section>
 
 			<footer className='relative overflow-hidden bg-black px-4 pb-8 pt-6 sm:px-6 md:pb-14 md:pt-10'>
+				<nav aria-label='Studio' className='mx-auto mb-4 w-full max-w-5xl text-center sm:text-right'>
+					<Link href='/writing' className='font-mono text-xs uppercase tracking-[0.15em] text-white/80 underline underline-offset-4 hover:text-white'>
+						Writing
+					</Link>
+				</nav>
 				<motion.div
 					className='mx-auto h-px w-full max-w-5xl bg-gradient-to-r from-transparent via-white/12 to-transparent'
 					initial={{ scaleX: 0, opacity: 0 }}
