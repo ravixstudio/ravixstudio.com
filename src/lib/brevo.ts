@@ -1,3 +1,5 @@
+import { siteUrl } from "@/lib/site";
+
 const BREVO_API = "https://api.brevo.com/v3";
 
 type BrevoContact = { listIds?: number[] };
@@ -5,11 +7,13 @@ type BrevoContact = { listIds?: number[] };
 function brevoConfig() {
 	const apiKey = process.env.BREVO_API_KEY;
 	const listId = Number(process.env.BREVO_NEWSLETTER_LIST_ID);
-	if (!apiKey || !Number.isInteger(listId)) {
-		throw new Error("BREVO_API_KEY and BREVO_NEWSLETTER_LIST_ID must be set");
+	const confirmTemplateId = Number(process.env.BREVO_CONFIRM_TEMPLATE_ID);
+	if (!apiKey || !Number.isInteger(listId) || !Number.isInteger(confirmTemplateId)) {
+		throw new Error(
+			"BREVO_API_KEY, BREVO_NEWSLETTER_LIST_ID and BREVO_CONFIRM_TEMPLATE_ID must be set",
+		);
 	}
-	const welcomeTemplateId = Number(process.env.BREVO_WELCOME_TEMPLATE_ID) || undefined;
-	return { apiKey, listId, welcomeTemplateId };
+	return { apiKey, listId, confirmTemplateId };
 }
 
 async function brevo(apiKey: string, path: string, init?: RequestInit) {
@@ -33,8 +37,8 @@ async function failure(response: Response, action: string) {
 export async function subscribeToNewsletter(
 	email: string,
 	source: string,
-): Promise<"subscribed" | "already_subscribed"> {
-	const { apiKey, listId, welcomeTemplateId } = brevoConfig();
+): Promise<"confirmation_sent" | "already_subscribed"> {
+	const { apiKey, listId, confirmTemplateId } = brevoConfig();
 
 	const existing = await brevo(apiKey, `/contacts/${encodeURIComponent(email)}`);
 	if (existing.ok) {
@@ -46,24 +50,18 @@ export async function subscribeToNewsletter(
 		throw await failure(existing, "contact lookup");
 	}
 
-	const upsert = await brevo(apiKey, "/contacts", {
+	// Brevo emails a confirmation link and only adds the contact to the list once it is clicked.
+	const confirmation = await brevo(apiKey, "/contacts/doubleOptinConfirmation", {
 		method: "POST",
 		body: JSON.stringify({
 			email,
-			listIds: [listId],
-			updateEnabled: true,
+			includeListIds: [listId],
+			templateId: confirmTemplateId,
+			redirectionUrl: `${siteUrl}/newsletter/confirmed`,
 			attributes: { SOURCE: source },
 		}),
 	});
-	if (!upsert.ok) throw await failure(upsert, "contact upsert");
+	if (!confirmation.ok) throw await failure(confirmation, "confirmation email");
 
-	if (welcomeTemplateId) {
-		const welcome = await brevo(apiKey, "/smtp/email", {
-			method: "POST",
-			body: JSON.stringify({ templateId: welcomeTemplateId, to: [{ email }] }),
-		});
-		if (!welcome.ok) console.error(await failure(welcome, "welcome email"));
-	}
-
-	return "subscribed";
+	return "confirmation_sent";
 }

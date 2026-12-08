@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 		}
 
 		return NextResponse.json(
-			{ message: "Successfully subscribed!" },
+			{ message: "Almost done! Check your inbox to confirm." },
 			{ status: 201 }
 		);
 	} catch (error) {
