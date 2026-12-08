@@ -13,6 +13,7 @@ import {
 import { StarsBackground } from '@/components/ui/stars-background';
 import { Flare } from '../components/assets/flare';
 import { FlipWords } from '@/components/ui/flip-words';
+import { Products } from '@/components/sections/products';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Home() {
@@ -216,7 +217,12 @@ export default function Home() {
 				</motion.div>
 			</div>
 
-			<section className='relative px-4 sm:px-5 pb-16 sm:pb-20 md:pb-24'>
+			<Products />
+
+			<section
+				id='newsletter'
+				className='relative scroll-mt-8 px-4 sm:px-5 pb-16 sm:pb-20 md:pb-24'
+			>
 				<motion.div
 					className='relative mx-auto max-w-5xl overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 via-white/5 to-transparent p-5 sm:p-8 shadow-[0_20px_80px_rgba(0,0,0,0.6)] backdrop-blur md:p-12'
 					initial={{ opacity: 0, y: 40 }}
