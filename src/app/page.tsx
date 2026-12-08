@@ -27,7 +27,7 @@ export default function Home() {
 	const handleNewsletterSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 
-		if (!email) return;
+		if (!email || status === 'loading') return;
 
 		setStatus('loading');
 		setMessage('');
@@ -328,13 +328,13 @@ export default function Home() {
 								required
 								placeholder='you@ravix.studio'
 								value={email}
-								onChange={e =>
-									setEmail(
-										e
-											.target
-											.value,
-									)
-								}
+								onChange={e => {
+									setEmail(e.target.value);
+									if (status === 'error') {
+										setStatus('idle');
+										setMessage('');
+									}
+								}}
 								disabled={
 									status ===
 										'loading' ||
