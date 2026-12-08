@@ -27,7 +27,7 @@ export default function Home() {
 	const handleNewsletterSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 
-		if (!email) return;
+		if (!email || status === 'loading') return;
 
 		setStatus('loading');
 		setMessage('');
@@ -41,19 +41,24 @@ export default function Home() {
 				body: JSON.stringify({ email }),
 			});
 
-			const data = await response.json();
+			const data = await response.json().catch(() => ({}));
 
 			if (response.ok) {
 				setStatus('success');
 				setMessage(
-					data.message ||
-						'Successfully subscribed!',
+					typeof data.message === 'string'
+						? data.message
+						: 'Successfully subscribed!',
 				);
 				setEmail('');
 			} else {
 				setStatus('error');
 				setMessage(
-					data.error || 'Something went wrong',
+					response.status === 403 || response.status === 429
+						? 'Too many attempts. Please try again in a few minutes.'
+						: typeof data.error === 'string'
+							? data.error
+							: 'Something went wrong',
 				);
 			}
 		} catch {
@@ -323,13 +328,13 @@ export default function Home() {
 								required
 								placeholder='you@ravix.studio'
 								value={email}
-								onChange={e =>
-									setEmail(
-										e
-											.target
-											.value,
-									)
-								}
+								onChange={e => {
+									setEmail(e.target.value);
+									if (status === 'error') {
+										setStatus('idle');
+										setMessage('');
+									}
+								}}
 								disabled={
 									status ===
 										'loading' ||
