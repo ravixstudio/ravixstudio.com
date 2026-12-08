@@ -16,6 +16,8 @@ import { FlipWords } from '@/components/ui/flip-words';
 import { Products } from '@/components/sections/products';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const BUTTON_LABELS = ['join the newsletter', 'subscribing...', 'subscribed!'];
+
 export default function Home() {
 	const currentYear = new Date().getFullYear();
 	const [email, setEmail] = useState('');
@@ -23,6 +25,12 @@ export default function Home() {
 		'idle' | 'loading' | 'success' | 'error'
 	>('idle');
 	const [message, setMessage] = useState('');
+	const buttonLabel =
+		status === 'loading'
+			? 'subscribing...'
+			: status === 'success'
+				? 'subscribed!'
+				: 'join the newsletter';
 
 	const handleNewsletterSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -366,7 +374,7 @@ export default function Home() {
 										<RiMailAddLine />
 									)
 								}
-								className='w-full md:w-auto'
+								className='w-full whitespace-nowrap md:w-auto md:shrink-0'
 								disabled={
 									status ===
 										'loading' ||
@@ -374,13 +382,17 @@ export default function Home() {
 										'success'
 								}
 							>
-								{status ===
-								'loading'
-									? 'subscribing...'
-									: status ===
-										  'success'
-										? 'subscribed!'
-										: 'join the newsletter'}
+								<span className='grid justify-items-center'>
+									{BUTTON_LABELS.map(label => (
+										<span
+											key={label}
+											aria-hidden={label !== buttonLabel}
+											className={`col-start-1 row-start-1 ${label === buttonLabel ? '' : 'invisible'}`}
+										>
+											{label}
+										</span>
+									))}
+								</span>
 							</Button>
 						</div>
 						<AnimatePresence>
