@@ -41,19 +41,24 @@ export default function Home() {
 				body: JSON.stringify({ email }),
 			});
 
-			const data = await response.json();
+			const data = await response.json().catch(() => ({}));
 
 			if (response.ok) {
 				setStatus('success');
 				setMessage(
-					data.message ||
-						'Successfully subscribed!',
+					typeof data.message === 'string'
+						? data.message
+						: 'Successfully subscribed!',
 				);
 				setEmail('');
 			} else {
 				setStatus('error');
 				setMessage(
-					data.error || 'Something went wrong',
+					response.status === 403 || response.status === 429
+						? 'Too many attempts. Please try again in a few minutes.'
+						: typeof data.error === 'string'
+							? data.error
+							: 'Something went wrong',
 				);
 			}
 		} catch {
