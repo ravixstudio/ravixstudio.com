@@ -3,6 +3,41 @@ import { motion } from 'framer-motion';
 import { RiArrowDownLine, RiArrowRightUpLine } from '@remixicon/react';
 import { products } from '@/lib/products';
 import { cn } from '@/lib/utils';
+import type { MouseEvent } from 'react';
+
+const SCROLL_DURATION_MS = 1100;
+
+function easeInOutCubic(t: number) {
+	return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function scrollToSection(event: MouseEvent<HTMLAnchorElement>, hash: string) {
+	const target = document.querySelector<HTMLElement>(hash);
+	if (!target) return;
+	event.preventDefault();
+	history.pushState(null, '', hash);
+
+	const targetTop =
+		target.getBoundingClientRect().top +
+		window.scrollY -
+		parseFloat(getComputedStyle(target).scrollMarginTop || '0');
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		window.scrollTo(0, targetTop);
+		return;
+	}
+
+	const startTop = window.scrollY;
+	const start = performance.now();
+	const step = (now: number) => {
+		const progress = Math.min((now - start) / SCROLL_DURATION_MS, 1);
+		window.scrollTo(
+			0,
+			startTop + (targetTop - startTop) * easeInOutCubic(progress),
+		);
+		if (progress < 1) requestAnimationFrame(step);
+	};
+	requestAnimationFrame(step);
+}
 
 export function Products() {
 	return (
@@ -56,10 +91,18 @@ export function Products() {
 							>
 								<a
 									href={product.href}
-									{...(product.external && {
-										target: '_blank',
-										rel: 'noopener',
-									})}
+									{...(product.external
+										? {
+												target: '_blank',
+												rel: 'noopener',
+											}
+										: {
+												onClick: (event: MouseEvent<HTMLAnchorElement>) =>
+													scrollToSection(
+														event,
+														product.href,
+													),
+											})}
 									className='group flex h-full flex-col rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 via-white/5 to-transparent p-5 sm:p-6 transition duration-300 hover:border-white/30 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40'
 								>
 									<div className='flex items-center justify-between gap-3'>
