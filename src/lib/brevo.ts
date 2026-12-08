@@ -1,6 +1,6 @@
 const BREVO_API = "https://api.brevo.com/v3";
 
-type BrevoContact = { emailBlacklisted?: boolean; listIds?: number[] };
+type BrevoContact = { listIds?: number[] };
 
 function brevoConfig() {
 	const apiKey = process.env.BREVO_API_KEY;
@@ -39,7 +39,7 @@ export async function subscribeToNewsletter(
 	const existing = await brevo(apiKey, `/contacts/${encodeURIComponent(email)}`);
 	if (existing.ok) {
 		const contact: BrevoContact = await existing.json();
-		if (!contact.emailBlacklisted && contact.listIds?.includes(listId)) {
+		if (contact.listIds?.includes(listId)) {
 			return "already_subscribed";
 		}
 	} else if (existing.status !== 404) {
@@ -52,7 +52,6 @@ export async function subscribeToNewsletter(
 			email,
 			listIds: [listId],
 			updateEnabled: true,
-			emailBlacklisted: false,
 			attributes: { SOURCE: source },
 		}),
 	});
