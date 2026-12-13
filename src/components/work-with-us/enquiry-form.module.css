@@ -1,0 +1,68 @@
+.form {
+	display: grid;
+	gap: 20px;
+	color-scheme: dark;
+}
+
+.pair {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form label {
+	display: grid;
+	gap: 8px;
+	font-size: 0.875rem;
+}
+
+.optional, .form input::placeholder, .form textarea::placeholder {
+	color: var(--muted);
+}
+
+.form input, .form select, .form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	background: #13141a;
+	padding: 11px 13px;
+	color: var(--ink);
+	font-size: 1rem;
+}
+
+.form textarea { resize: vertical; }
+.form select { padding-right: 26px; }
+.form select:invalid { color: var(--muted); }
+.form select option { color: var(--ink); }
+
+.trap {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.form button {
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	gap: 20px;
+	min-height: 46px;
+	padding: 10px 17px;
+	border-radius: 7px;
+	background: var(--ink);
+	color: var(--paper);
+	font-weight: 550;
+	cursor: pointer;
+}
+
+.form button:disabled { opacity: 0.65; cursor: wait; }
+.status { font-size: 0.875rem; color: var(--ink); }
+.status:empty { position: absolute; }
+.status a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 570px) {
+	.pair { grid-template-columns: 1fr; }
+}
