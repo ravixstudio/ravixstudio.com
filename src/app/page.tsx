@@ -62,7 +62,11 @@ export default function Home() {
 
 	const fadeUp = (delay = 0) =>
 		reduceMotion
-			? {}
+			? {
+					initial: false as const,
+					animate: { opacity: 1, y: 0 },
+					transition: { duration: 0 },
+				}
 			: {
 					initial: { opacity: 0, y: 16 },
 					whileInView: { opacity: 1, y: 0 },
