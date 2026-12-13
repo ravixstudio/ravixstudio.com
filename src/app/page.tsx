@@ -5,6 +5,14 @@ import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { HeroCollage } from "@/components/sections/hero-collage";
 import { ProductsSection } from "@/components/sections/products";
+import { packages, type ServicePackage } from "@/app/work-with-us/packages";
+
+function formatPackagePrice(pkg: ServicePackage) {
+	const fmt = (n: number) => `$${n.toLocaleString("en-US")}`;
+	return pkg.maxPrice
+		? `${fmt(pkg.startingPrice)}–${fmt(pkg.maxPrice)}`
+		: `From ${fmt(pkg.startingPrice)}`;
+}
 
 const PILLARS = [
 	{
@@ -27,8 +35,8 @@ const PILLARS = [
 		num: "03 / CONSULTANCY",
 		title: "Technical partnership",
 		body: "We partner with early-stage startups and SMEs to design, build, and scale production systems — owning technical execution so founders can focus on growth.",
-		footer: "hey@ravixstudio.com →",
-		href: "mailto:hey@ravixstudio.com",
+		footer: "See packages & scope →",
+		href: "/work-with-us",
 		external: false,
 	},
 ];
@@ -160,12 +168,12 @@ export default function Home() {
 						</Link>
 					</nav>
 
-					<a
-						href="mailto:hey@ravixstudio.com"
+					<Link
+						href="/work-with-us"
 						className="inline-flex h-9 items-center rounded-full bg-[#141413] px-4 text-[13px] font-medium text-[#f6f4ef] transition-colors hover:bg-[#2a2a28]"
 					>
 						Work with us →
-					</a>
+					</Link>
 				</div>
 			</header>
 
@@ -215,12 +223,12 @@ export default function Home() {
 								>
 									Explore our products ↓
 								</a>
-								<a
-									href="#consultancy"
+								<Link
+									href="/work-with-us"
 									className="inline-flex h-11 items-center rounded-full border border-[#141413]/14 bg-white/80 px-5 text-[14px] font-medium text-[#141413] transition-colors hover:bg-white"
 								>
 									Partner with us
-								</a>
+								</Link>
 							</motion.div>
 						</div>
 
@@ -273,14 +281,23 @@ export default function Home() {
 											{pillar.body}
 										</p>
 									</div>
-									<a
-										href={pillar.href}
-										target={pillar.external ? "_blank" : undefined}
-										rel={pillar.external ? "noopener noreferrer" : undefined}
-										className="mt-6 inline-block font-mono text-[11.5px] font-medium text-[#141413] underline-offset-4 hover:underline"
-									>
-										{pillar.footer}
-									</a>
+									{pillar.href.startsWith("/") ? (
+										<Link
+											href={pillar.href}
+											className="mt-6 inline-block font-mono text-[11.5px] font-medium text-[#141413] underline-offset-4 hover:underline"
+										>
+											{pillar.footer}
+										</Link>
+									) : (
+										<a
+											href={pillar.href}
+											target={pillar.external ? "_blank" : undefined}
+											rel={pillar.external ? "noopener noreferrer" : undefined}
+											className="mt-6 inline-block font-mono text-[11.5px] font-medium text-[#141413] underline-offset-4 hover:underline"
+										>
+											{pillar.footer}
+										</a>
+									)}
 								</motion.div>
 							))}
 						</div>
@@ -295,45 +312,102 @@ export default function Home() {
 					id="consultancy"
 					className="border-t border-[#141413]/9 py-16 lg:py-24"
 				>
-					<div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-10 px-6 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-						<motion.div {...fadeUp(0)}>
-							<p className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]">
-								Studio values &amp; consultancy
-							</p>
-							<h2 className="mt-3 text-[34px] font-medium leading-[1.06] tracking-[-0.035em] text-[#141413] sm:text-[42px]">
-								Usefulness, sustainability, and trust.
-							</h2>
-							<p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#5c5b56]">
-								Based in India, partnering with startups and product teams
-								worldwide. Need a dependable technical partner for your product
-								or open-source stack?
-							</p>
-							<div className="mt-7">
-								<a
-									href="mailto:hey@ravixstudio.com"
-									className="inline-flex h-11 items-center gap-2 rounded-full bg-[#141413] px-5 text-[14px] font-medium text-[#f6f4ef] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#292927]"
+					<div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+						<div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+							<motion.div {...fadeUp(0)}>
+								<p className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]">
+									Studio values &amp; consultancy
+								</p>
+								<h2 className="mt-3 text-[34px] font-medium leading-[1.06] tracking-[-0.035em] text-[#141413] sm:text-[42px]">
+									Usefulness, sustainability, and trust.
+								</h2>
+								<p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#5c5b56]">
+									Based in India, partnering with startups and product teams
+									worldwide. Need a dependable technical partner for your product
+									or open-source stack?
+								</p>
+								<div className="mt-7 flex flex-wrap items-center gap-4">
+									<Link
+										href="/work-with-us"
+										className="inline-flex h-11 items-center gap-2 rounded-full bg-[#141413] px-5 text-[14px] font-medium text-[#f6f4ef] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#292927]"
+									>
+										Start a conversation →
+									</Link>
+									<a
+										href="mailto:hey@ravixstudio.com"
+										className="font-mono text-[12px] text-[#5c5b56] underline underline-offset-4 transition-colors hover:text-[#141413]"
+									>
+										or hey@ravixstudio.com
+									</a>
+								</div>
+							</motion.div>
+
+							<div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+								{VALUES.map((item, i) => (
+									<motion.div
+										key={item.title}
+										{...fadeUp(0.05 * i)}
+										className="rounded-[18px] border border-[#141413]/9 bg-white p-6"
+									>
+										<h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[#141413]">
+											{item.title}
+										</h3>
+										<p className="mt-1.5 text-[14px] leading-[1.58] text-[#5c5b56]">
+											{item.body}
+										</p>
+									</motion.div>
+								))}
+							</div>
+						</div>
+
+						{/* Consultancy packages preview */}
+						<motion.div
+							{...fadeUp(0.1)}
+							className="mt-12 rounded-[24px] border border-[#141413]/9 bg-white p-6 sm:p-8"
+						>
+							<div className="flex flex-col justify-between gap-4 border-b border-[#141413]/8 pb-6 sm:flex-row sm:items-end">
+								<div>
+									<p className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]">
+										Client services · Packages
+									</p>
+									<h3 className="mt-2 text-[24px] font-medium tracking-[-0.03em] text-[#141413] sm:text-[28px]">
+										A clear place to start.
+									</h3>
+									<p className="mt-1.5 text-[14px] text-[#5c5b56]">
+										Prices are estimates — we&apos;ll talk through your project
+										and agree on the exact price together before work begins.
+									</p>
+								</div>
+								<Link
+									href="/work-with-us"
+									className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-[#141413] px-5 text-[13.5px] font-medium text-[#f6f4ef] transition-colors hover:bg-[#292927]"
 								>
-									Start a conversation →
-								</a>
+									View packages &amp; enquire →
+								</Link>
+							</div>
+
+							<div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+								{packages.map((pkg) => (
+									<Link
+										key={pkg.title}
+										href="/work-with-us"
+										className="group flex flex-col justify-between rounded-[18px] border border-[#141413]/9 bg-[#f6f4ef]/60 p-5 transition-colors hover:border-[#141413]/20 hover:bg-[#f6f4ef]"
+									>
+										<div>
+											<p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5c5b56]">
+												{pkg.timeline}
+											</p>
+											<h4 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-[#141413] group-hover:underline">
+												{pkg.title}
+											</h4>
+										</div>
+										<p className="mt-4 font-mono text-[18px] font-medium tracking-[-0.02em] text-[#141413]">
+											{formatPackagePrice(pkg)}
+										</p>
+									</Link>
+								))}
 							</div>
 						</motion.div>
-
-						<div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-							{VALUES.map((item, i) => (
-								<motion.div
-									key={item.title}
-									{...fadeUp(0.05 * i)}
-									className="rounded-[18px] border border-[#141413]/9 bg-white p-6"
-								>
-									<h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[#141413]">
-										{item.title}
-									</h3>
-									<p className="mt-1.5 text-[14px] leading-[1.58] text-[#5c5b56]">
-										{item.body}
-									</p>
-								</motion.div>
-							))}
-						</div>
 					</div>
 				</section>
 			</main>
@@ -410,9 +484,9 @@ export default function Home() {
 							>
 								Open Source
 							</a>
-							<a href="#consultancy" className="hover:text-[#f6f4ef]">
-								Consultancy
-							</a>
+							<Link href="/work-with-us" className="hover:text-[#f6f4ef]">
+								Work with us
+							</Link>
 							<Link href="/writing" className="hover:text-[#f6f4ef]">
 								Writing
 							</Link>
