@@ -124,7 +124,7 @@ export function HeroCollage() {
 				initial={reduceMotion ? false : { opacity: 0, scale: 0.85, y: 12 }}
 				animate={{ opacity: 1, scale: 1, y: 0 }}
 				transition={{ duration: 0.65, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-				className="pointer-events-none absolute bottom-3 left-2 z-20 flex items-center gap-2 rounded-2xl border border-[#0e5c3f]/20 bg-white/95 p-1.5 pr-3 shadow-[0_14px_32px_rgba(20,20,19,0.11)] backdrop-blur-md sm:left-0"
+				className="pointer-events-none absolute bottom-4 left-[22%] z-20 flex items-center gap-2 rounded-2xl border border-[#0e5c3f]/20 bg-white/95 p-1.5 pr-3 shadow-[0_14px_32px_rgba(20,20,19,0.11)] backdrop-blur-md sm:bottom-5 sm:left-[26%]"
 			>
 				<Image
 					src="/showcase/moneta-icon.png"
