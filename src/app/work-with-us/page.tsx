@@ -84,7 +84,7 @@ export default function WorkWithUsPage() {
 				</nav>
 			</header>
 
-			<main id="main" className={styles.wrap} tabIndex={-1}>
+			<main id="main" className={`${styles.wrap} focus:outline-none`} tabIndex={-1}>
 				<section className={styles.hero} aria-labelledby="hero-title">
 					<HeroMotion>
 						<p className={styles.eyebrow}><span className={styles.dots} aria-hidden="true"><i /><i /><i /></span> Work with us</p>
@@ -110,7 +110,7 @@ export default function WorkWithUsPage() {
 					</div>
 				</section>
 
-				<section id="work" className={styles.section} aria-labelledby="work-title">
+				<section id="work" className={`${styles.section} focus:outline-none`} aria-labelledby="work-title" tabIndex={-1}>
 					<SectionHeading id="work-title" label="02 / Case studies" title="What we’ve built.">
 						<p>These are our own products. Here’s a look at what went into them.</p>
 					</SectionHeading>
@@ -163,7 +163,7 @@ export default function WorkWithUsPage() {
 					</ol>
 				</section>
 
-				<section id="contact" className={styles.section} aria-labelledby="contact-title">
+				<section id="contact" className={`${styles.section} focus:outline-none`} aria-labelledby="contact-title" tabIndex={-1}>
 					<div className={styles.contact}>
 						<SectionHeading id="contact-title" label={showDrafts ? "05 / Contact" : "04 / Contact"} title="Let’s talk.">
 							<p>Tell us what you have in mind, even if it’s still taking shape.</p>
