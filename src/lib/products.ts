@@ -2,13 +2,16 @@ export type ProductId = "keytone" | "keyquite" | "moneta";
 
 export type Product = {
 	id: ProductId;
+	index: string;
 	name: string;
 	tagline: string;
 	description: string;
 	platform: string;
-	status: "live" | "waitlist";
+	status: "live" | "coming-soon";
 	href: string;
 	cta: string;
+	secondaryHref: string;
+	secondaryCta: string;
 	external: boolean;
 	accent: string;
 	surface: string;
@@ -17,44 +20,53 @@ export type Product = {
 export const products: Product[] = [
 	{
 		id: "keytone",
+		index: "01 / PRODUCT",
 		name: "KeyTone",
-		tagline: "Real mechanical keyboard sounds on your Mac.",
+		tagline: "Real mechanical switches on your Mac.",
 		description:
-			"Ten recorded switches, a distinct sound for Space, Enter and Backspace, and spatial audio — all from one tiny menu-bar app.",
+			"Ten recorded switches with spatial stereo audio and automatic mute during calls. Built natively in Swift and CoreAudio.",
 		platform: "macOS 14+ · Free for now",
 		status: "live",
 		href: "https://keytone.ravixstudio.com/",
 		cta: "Download for Mac",
+		secondaryHref: "https://keytone.ravixstudio.com/#playground",
+		secondaryCta: "Try playground",
 		external: true,
 		accent: "#b94728",
-		surface: "#f6f4ee",
+		surface: "#ebe5d8",
 	},
 	{
 		id: "keyquite",
+		index: "02 / PRODUCT",
 		name: "KeyQuite",
-		tagline: "Auto-mute your Mac mic the moment you type.",
+		tagline: "Type on calls. Heard by no one.",
 		description:
-			"Silences your microphone in 3 ms while you take notes on Zoom, Meet, Teams or Discord, and restores it as soon as you pause.",
+			"Silences your microphone in 3 milliseconds the moment you start typing, and restores your exact volume when you pause. Works in Zoom, Meet, and Teams.",
 		platform: "macOS 14+ · Free",
 		status: "live",
 		href: "https://keyquite.ravixstudio.com/",
 		cta: "Download for Mac",
+		secondaryHref: "https://keyquite.ravixstudio.com/#how-it-works",
+		secondaryCta: "How it works",
 		external: true,
 		accent: "#2d5284",
-		surface: "#eef3f8",
+		surface: "#e4ebf5",
 	},
 	{
 		id: "moneta",
+		index: "03 / SAAS",
 		name: "Moneta",
-		tagline: "Get paid on time without the awkward follow-up.",
+		tagline: "Collect payments faster without awkward follow-ups.",
 		description:
-			"Tracks every client due date and sends polite reminders over Email, SMS and WhatsApp so you spend less time chasing invoices.",
-		platform: "iOS first · Waitlist open",
-		status: "waitlist",
-		href: "https://moneta.ravixstudio.com/",
-		cta: "Visit Moneta",
+			"Expected-income tracking and polite automated reminders over Email, SMS, and WhatsApp — built for freelancers, indie makers, and small agencies.",
+		platform: "Web & iOS · Coming soon",
+		status: "coming-soon",
+		href: "https://moneta.ravixstudio.com/demo",
+		cta: "Try interactive demo",
+		secondaryHref: "https://moneta.ravixstudio.com/",
+		secondaryCta: "Join waitlist",
 		external: true,
 		accent: "#0e5c3f",
-		surface: "#f6f2e9",
+		surface: "#ebe7dc",
 	},
 ];

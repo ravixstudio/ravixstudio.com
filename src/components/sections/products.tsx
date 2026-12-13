@@ -1,215 +1,232 @@
-'use client';
+"use client";
 
-import { motion, useReducedMotion } from 'framer-motion';
-import { RiArrowRightUpLine } from '@remixicon/react';
-import { products, type Product } from '@/lib/products';
+import Image from "next/image";
+import { useRef } from "react";
+import {
+	motion,
+	useReducedMotion,
+	useScroll,
+	useSpring,
+	useTransform,
+} from "motion/react";
+import { products, type Product } from "@/lib/products";
 
-function KeyTonePreview() {
-	return (
-		<div
-			aria-hidden='true'
-			className='relative flex h-56 w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/[0.06] bg-[#f4f1e8] p-5'
-		>
-			<div className='flex items-center justify-between text-[11px] font-mono text-[#6a685e]'>
-				<span className='inline-flex items-center gap-1.5'>
-					<span className='h-1.5 w-1.5 rounded-full bg-[#b94728]' />
-					10 switches
-				</span>
-				<span className='rounded-full border border-black/10 bg-white/80 px-2.5 py-0.5 text-[10px] text-[#242823]'>
-					Spatial audio
-				</span>
-			</div>
-
-			<div className='relative my-auto flex items-center justify-center gap-3'>
-				<div className='flex h-16 w-16 -rotate-6 items-center justify-center rounded-2xl border border-[#d6d0c1] bg-[#fcfbf7] text-lg font-medium text-[#242823] shadow-[0_6px_0_#d6d0c1,0_12px_20px_rgba(36,40,35,0.08)] transition-transform duration-300 group-hover:-translate-y-1'>
-					K
-				</div>
-				<div className='flex h-20 w-20 rotate-3 items-center justify-center rounded-2xl border border-[#c35430] bg-[#e56d43] text-xl font-medium text-white shadow-[0_7px_0_#a53f1e,0_14px_24px_rgba(185,71,40,0.22)] transition-transform duration-300 group-hover:-translate-y-1.5'>
-					↵
-				</div>
-				<div className='flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border border-[#2d382c] bg-[#455143] font-mono text-[10px] text-[#f6f4ee] shadow-[0_5px_0_#293228,0_10px_18px_rgba(36,40,35,0.14)] transition-transform duration-300 group-hover:-translate-y-1'>
-					esc
-				</div>
-			</div>
-
-			<div className='flex items-center justify-between font-mono text-[10px] text-[#6a685e]'>
-				<span>Linen · Walnut · Onyx</span>
-				<span>macOS menu bar</span>
-			</div>
-		</div>
-	);
-}
-
-function KeyQuitePreview() {
-	return (
-		<div
-			aria-hidden='true'
-			className='relative flex h-56 w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/[0.06] bg-gradient-to-b from-[#edf2f8] to-[#e4ecf5] p-5'
-		>
-			<div className='flex items-center justify-between text-[11px] font-mono text-[#4f627a]'>
-				<span className='inline-flex items-center gap-1.5'>
-					<span className='h-1.5 w-1.5 rounded-full bg-[#2d5284]' />
-					3 ms to silence
-				</span>
-				<span className='rounded-full border border-[#2d5284]/15 bg-white/85 px-2.5 py-0.5 text-[10px] text-[#1f3452]'>
-					Mic muted
-				</span>
-			</div>
-
-			<div className='mx-auto w-full max-w-[230px] rounded-xl border border-black/10 bg-white/95 p-3 shadow-[0_14px_30px_rgba(25,44,72,0.10)] backdrop-blur transition-transform duration-300 group-hover:-translate-y-1'>
-				<div className='space-y-1.5 text-[12px] font-medium text-[#172130]'>
-					<div className='flex items-center justify-between rounded-md bg-[#2d5284]/[0.08] px-2 py-1 text-[#1f3b63]'>
-						<span>✓ Mute while typing</span>
-					</div>
-					<div className='flex items-center justify-between px-2 py-0.5 text-[#37475e]'>
-						<span>✓ Only during calls</span>
-					</div>
-					<div className='flex items-center justify-between border-t border-black/[0.06] px-2 pt-1.5 text-[11px] text-[#6c7b90]'>
-						<span>Unmute delay</span>
-						<span className='font-mono text-[#2d5284]'>0.6 s</span>
-					</div>
-				</div>
-			</div>
-
-			<div className='flex items-center justify-between font-mono text-[10px] text-[#4f627a]'>
-				<span>Zoom · Meet · Teams</span>
-				<span>Zero keystrokes saved</span>
-			</div>
-		</div>
-	);
-}
-
-function MonetaPreview() {
-	return (
-		<div
-			aria-hidden='true'
-			className='relative flex h-56 w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/[0.06] bg-[#f5f0e5] p-5'
-		>
-			<div className='flex items-center justify-between text-[11px] font-mono text-[#6a6252]'>
-				<span className='inline-flex items-center gap-1.5'>
-					<span className='h-1.5 w-1.5 rounded-full bg-[#0e5c3f]' />
-					Receivables
-				</span>
-				<span className='rounded border border-[#0e5c3f]/40 bg-[#0e5c3f]/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#0e5c3f]'>
-					PAID
-				</span>
-			</div>
-
-			<div className='mx-auto w-full max-w-[240px] rounded-xl border border-[#ded6c3] bg-[#fefcf6] p-3 shadow-[0_14px_28px_rgba(23,20,16,0.08)] transition-transform duration-300 group-hover:-translate-y-1'>
-				<div className='space-y-2 text-[12px]'>
-					<div className='flex items-center justify-between border-b border-dashed border-[#e2dac7] pb-1.5'>
-						<div>
-							<p className='font-medium text-[#171410]'>Studio Kaya</p>
-							<p className='font-mono text-[9px] text-[#0e5c3f]'>✓ PAID · MAY 05</p>
-						</div>
-						<span className='font-mono text-[11px] font-medium text-[#0e5c3f]'>₹62,000</span>
-					</div>
-					<div className='flex items-center justify-between'>
-						<div>
-							<p className='font-medium text-[#171410]'>Mehta &amp; Co.</p>
-							<p className='font-mono text-[9px] text-[#b45309]'>DUE TOMORROW</p>
-						</div>
-						<span className='font-mono text-[11px] font-medium text-[#171410]'>₹22,500</span>
-					</div>
-				</div>
-			</div>
-
-			<div className='flex items-center justify-between font-mono text-[10px] text-[#6a6252]'>
-				<span>Email · SMS · WhatsApp</span>
-				<span>iOS first</span>
-			</div>
-		</div>
-	);
-}
-
-function ProductPreview({ id }: { id: Product['id'] }) {
-	if (id === 'keytone') return <KeyTonePreview />;
-	if (id === 'keyquite') return <KeyQuitePreview />;
-	return <MonetaPreview />;
-}
-
-export function Products() {
+function ProductChapter({
+	product,
+	reversed,
+}: {
+	product: Product;
+	reversed: boolean;
+}) {
+	const sectionRef = useRef<HTMLElement>(null);
 	const reduceMotion = useReducedMotion();
 
-	return (
-		<section
-			id='products'
-			aria-labelledby='products-heading'
-			className='px-5 py-20 sm:px-8 sm:py-28'
-		>
-			<div className='mx-auto max-w-6xl'>
-				<motion.div
-					className='mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'
-					initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, amount: 0.4 }}
-					transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-				>
-					<div className='max-w-xl'>
-						<p className='font-mono text-xs uppercase tracking-[0.16em] text-[#66666b]'>
-							Products
-						</p>
-						<h2
-							id='products-heading'
-							className='mt-3 text-3xl font-medium tracking-[-0.04em] text-[#0f0f10] sm:text-5xl'
-						>
-							Built to use every day.
-						</h2>
-					</div>
-					<p className='max-w-sm text-base leading-relaxed text-[#66666b]'>
-						Small, focused apps we design, ship, and use ourselves.
-					</p>
-				</motion.div>
+	const { scrollYProgress } = useScroll({
+		target: sectionRef,
+		offset: ["start end", "end start"],
+	});
 
-				<ul className='grid gap-6 lg:grid-cols-3'>
-					{products.map((product, index) => (
-						<motion.li
-							key={product.id}
-							initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true, amount: 0.2 }}
-							transition={{
-								duration: 0.55,
-								delay: reduceMotion ? 0 : index * 0.08,
-								ease: [0.16, 1, 0.3, 1],
-							}}
-						>
-							<a
-								href={product.href}
-								target='_blank'
-								rel='noopener noreferrer'
-								className='group flex h-full flex-col rounded-3xl border border-black/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-black/[0.16] hover:shadow-[0_20px_40px_rgba(15,15,16,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f0f10]/40 sm:p-6'
-							>
-								<ProductPreview id={product.id} />
+	const smooth = useSpring(scrollYProgress, {
+		stiffness: 110,
+		damping: 26,
+		mass: 0.4,
+	});
 
-								<div className='mt-6 flex items-center justify-between gap-2'>
-									<h3 className='text-2xl font-medium tracking-[-0.03em] text-[#0f0f10]'>
-										{product.name}
-									</h3>
-									<span className='rounded-full border border-black/[0.08] bg-[#fafafa] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#55555b]'>
-										{product.platform}
-									</span>
-								</div>
+	const iconY = useTransform(smooth, [0, 1], [14, -14]);
+	const iconRotate = useTransform(
+		smooth,
+		[0, 1],
+		reversed ? [8, -8] : [-8, 8],
+	);
+	const visualY = useTransform(smooth, [0, 1], [22, -22]);
+	const secondaryLayerY = useTransform(smooth, [0, 1], [36, -34]);
 
-								<p className='mt-2 text-[15px] font-medium text-[#0f0f10]/85'>
-									{product.tagline}
-								</p>
-								<p className='mt-2.5 flex-1 text-sm leading-relaxed text-[#66666b]'>
-									{product.description}
-								</p>
-
-								<span className='mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#0f0f10] px-4 py-2.5 text-xs font-medium text-white transition-all duration-200 group-hover:bg-[#242428]'>
-									{product.cta}
-									<RiArrowRightUpLine
-										aria-hidden='true'
-										className='h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
-									/>
-								</span>
-							</a>
-						</motion.li>
-					))}
-				</ul>
+	const copyBlock = (
+		<div className="flex flex-col justify-center">
+			<div className="flex flex-wrap items-center gap-2.5">
+				<span className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]">
+					{product.index} · {product.platform}
+				</span>
+				{product.status === "coming-soon" && (
+					<span className="inline-flex items-center gap-1.5 rounded-full border border-[#0e5c3f]/25 bg-[#0e5c3f]/8 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[#0e5c3f]">
+						<span className="h-1.5 w-1.5 rounded-full bg-[#0e5c3f]" />
+						Coming soon
+					</span>
+				)}
 			</div>
+
+			<div className="mt-4 flex items-center gap-3.5">
+				<motion.div
+					style={reduceMotion ? undefined : { y: iconY, rotate: iconRotate }}
+					className="shrink-0"
+				>
+					{product.id === "keytone" && (
+						<Image
+							src="/showcase/keytone-icon.png"
+							alt="KeyTone icon"
+							width={44}
+							height={44}
+							className="h-11 w-11 rounded-[12px] shadow-[0_8px_20px_rgba(20,20,19,0.14)]"
+						/>
+					)}
+					{product.id === "keyquite" && (
+						<Image
+							src="/showcase/keyquite-icon.png"
+							alt="KeyQuite icon"
+							width={44}
+							height={44}
+							className="h-11 w-11 rounded-[12px] shadow-[0_8px_20px_rgba(20,20,19,0.14)]"
+						/>
+					)}
+					{product.id === "moneta" && (
+						<Image
+							src="/showcase/moneta-icon.png"
+							alt="Moneta icon"
+							width={44}
+							height={44}
+							className="h-11 w-11 rounded-[12px] shadow-[0_8px_20px_rgba(20,20,19,0.14)]"
+						/>
+					)}
+				</motion.div>
+				<h3 className="text-[28px] font-semibold tracking-[-0.03em] text-[#141413]">
+					{product.name}
+				</h3>
+			</div>
+
+			<h4 className="mt-3.5 text-[32px] font-medium leading-[1.08] tracking-[-0.035em] text-[#141413] sm:text-[40px]">
+				{product.tagline}
+			</h4>
+
+			<p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#5c5b56]">
+				{product.description}
+			</p>
+
+			<div className="mt-7 flex flex-wrap items-center gap-3">
+				<a
+					href={product.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex h-11 items-center gap-2 rounded-full bg-[#141413] px-5 text-[14px] font-medium text-[#f6f4ef] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#292927]"
+				>
+					{product.cta}
+					<span aria-hidden="true">↗</span>
+				</a>
+				<a
+					href={product.secondaryHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex h-11 items-center rounded-full border border-[#141413]/14 bg-white/80 px-5 text-[14px] font-medium text-[#141413] transition-colors hover:bg-white"
+				>
+					{product.secondaryCta}
+				</a>
+			</div>
+		</div>
+	);
+
+	const visualBlock = (
+		<motion.div
+			style={reduceMotion ? undefined : { y: visualY }}
+			className="relative overflow-hidden rounded-[26px] border border-[#141413]/9 p-4 sm:p-6"
+			aria-label={`${product.name} visual showcase`}
+		>
+			{/* Surface tint */}
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0"
+				style={{
+					background:
+						product.id === "keytone"
+							? "linear-gradient(145deg, #f0ece2 0%, #e4decf 100%)"
+							: product.id === "keyquite"
+								? "linear-gradient(145deg, #edf2fa 0%, #dde6f3 100%)"
+								: "linear-gradient(145deg, #f2efe6 0%, #e5e1d4 100%)",
+				}}
+			/>
+
+			{product.id === "keytone" && (
+				<div className="relative grid grid-cols-1 items-center gap-4 sm:grid-cols-[1.06fr_0.94fr]">
+					<Image
+						src="/showcase/keytone-hero.png"
+						alt="KeyTone mechanical keycaps visual"
+						width={720}
+						height={640}
+						className="h-auto w-full rounded-[16px] shadow-[0_22px_48px_rgba(20,20,19,0.14)]"
+					/>
+					<motion.div
+						style={reduceMotion ? undefined : { y: secondaryLayerY }}
+						className="overflow-hidden rounded-[16px] shadow-[0_22px_48px_rgba(20,20,19,0.14)]"
+					>
+						<Image
+							src="/showcase/keytone-playground.png"
+							alt="KeyTone interactive sound playground"
+							width={720}
+							height={520}
+							className="h-auto w-full rounded-[16px]"
+						/>
+					</motion.div>
+				</div>
+			)}
+
+			{product.id === "keyquite" && (
+				<div className="relative">
+					<Image
+						src="/showcase/keyquite-showcase.png"
+						alt="KeyQuite macOS menu bar auto-mute during calls"
+						width={1120}
+						height={700}
+						className="h-auto w-full rounded-[16px] shadow-[0_22px_48px_rgba(20,20,19,0.14)]"
+					/>
+				</div>
+			)}
+
+			{product.id === "moneta" && (
+				<div className="relative">
+					<Image
+						src="/showcase/moneta-showcase.png"
+						alt="Moneta payment dashboard, polite follow-up draft, and ledger summary preview"
+						width={1120}
+						height={700}
+						className="h-auto w-full rounded-[16px] shadow-[0_22px_48px_rgba(20,20,19,0.14)]"
+					/>
+					<div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#0e5c3f]/25 bg-white/92 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[#0e5c3f] shadow-sm backdrop-blur-sm">
+						<span className="h-1.5 w-1.5 rounded-full bg-[#0e5c3f]" />
+						Preview · Coming soon
+					</div>
+				</div>
+			)}
+		</motion.div>
+	);
+
+	return (
+		<article
+			ref={sectionRef}
+			className="grid grid-cols-1 items-center gap-10 border-t border-[#141413]/9 py-16 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12 lg:py-20"
+		>
+			{reversed ? (
+				<>
+					<div className="order-2 lg:order-1 lg:col-span-7">{visualBlock}</div>
+					<div className="order-1 lg:order-2 lg:col-span-5">{copyBlock}</div>
+				</>
+			) : (
+				<>
+					<div className="lg:col-span-5">{copyBlock}</div>
+					<div className="lg:col-span-7">{visualBlock}</div>
+				</>
+			)}
+		</article>
+	);
+}
+
+export function ProductsSection() {
+	return (
+		<section id="products" aria-label="Ravix Studio products" className="mx-auto max-w-[1200px] px-6 py-10 sm:px-8 lg:py-16">
+			{products.map((product, index) => (
+				<ProductChapter
+					key={product.id}
+					product={product}
+					reversed={index % 2 === 1}
+				/>
+			))}
 		</section>
 	);
 }
