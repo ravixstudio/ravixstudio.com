@@ -54,7 +54,7 @@ html:has(.page) { scroll-behavior: auto; }
 .hero { padding-block: clamp(80px, 10vw, 144px) clamp(64px, 9vw, 112px); text-align: center; }
 .hero > div { display: flex; flex-direction: column; align-items: center; }
 
-.label, .index, .priceLabel, .badge {
+.label, .index, .priceLabel {
 	font-family: var(--font-dm-mono), monospace;
 	font-size: 0.75rem;
 	font-weight: 400;
@@ -106,7 +106,7 @@ html:has(.page) { scroll-behavior: auto; }
 	line-height: 1.05;
 	letter-spacing: -0.04em;
 }
-.sectionHeading > p:not(.label, .badge) { margin-top: 13px; max-width: 385px; color: var(--muted); }
+.sectionHeading > p:not(.label) { margin-top: 13px; max-width: 385px; color: var(--muted); }
 
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .card {
@@ -120,6 +120,9 @@ html:has(.page) { scroll-behavior: auto; }
 .card h3, .steps h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
 .card p:not(.index, .priceLabel, .price), .card li, .steps p { color: var(--muted); line-height: 1.55; }
 .card h3 + p:not(.priceLabel) { margin-top: 7px; }
+.reviewCaption { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 0.875rem; }
+.reviewCaption img { border-radius: 50%; object-fit: cover; aspect-ratio: 1; }
+.reviewCaption a { text-decoration: underline; text-underline-offset: 3px; }
 
 .workList { display: grid; gap: 16px; }
 .project {
@@ -163,16 +166,6 @@ html:has(.page) { scroll-behavior: auto; }
 .projectCopy p:not(.label) { max-width: 315px; }
 .projectCopy .built { margin-top: 9px; color: var(--muted); }
 .projectCopy .textLink { margin-top: 9px; }
-.badge {
-	display: inline-flex;
-	margin-top: 14px;
-	padding: 5px 9px;
-	border: 1px solid #e5d8bd;
-	border-radius: 999px;
-	background: #fcf6e8;
-	color: #715522;
-	letter-spacing: 0.08em;
-}
 .priceLabel { margin-top: 16px; color: var(--muted); }
 .price { margin-top: 4px; font-size: 2.35rem; line-height: 1.05; letter-spacing: -0.045em; }
 .price small { font-size: 0.75rem; color: var(--muted); letter-spacing: 0; }

@@ -6,7 +6,9 @@ import type { ReactNode } from "react";
 import { processSteps, projects, services, studioEmail } from "@/components/work-with-us/content";
 import { EnquiryForm } from "@/components/work-with-us/enquiry-form";
 import { HeroMotion } from "@/components/work-with-us/hero-motion";
+import { clientReviews } from "@/components/work-with-us/reviews";
 import { siteUrl } from "@/lib/site";
+import { ClientReviews } from "./client-reviews";
 import { packages } from "./packages";
 import styles from "./page.module.css";
 
@@ -67,7 +69,7 @@ function SectionHeading({ id, label, title, children }: {
 }
 
 export default function WorkWithUsPage() {
-	const showDrafts = process.env.VERCEL_ENV !== "production" || process.env.WORK_WITH_US_LAUNCH === "true";
+	const showEnquiryForm = process.env.VERCEL_ENV !== "production" || process.env.WORK_WITH_US_LAUNCH === "true";
 	const mailto = "mailto:" + studioEmail;
 
 	return (
@@ -132,26 +134,24 @@ export default function WorkWithUsPage() {
 					</div>
 				</section>
 
-				{showDrafts && (
-					<section className={styles.section} aria-labelledby="packages-title">
-						<SectionHeading id="packages-title" label="03 / Packages" title="A place to start.">
-							<p className={styles.badge}>Draft — pending approval</p>
-						</SectionHeading>
-						<div className={styles.grid}>
-							{packages.map((pkg) => (
-								<article className={styles.card} key={pkg.title}>
-									<h3>{pkg.title}</h3>
-									<p className={styles.priceLabel}>Starting from</p>
-									<p className={styles.price}>{usd.format(pkg.startingPrice)} <small>USD</small></p>
-									<ul>{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-								</article>
-							))}
-						</div>
-					</section>
-				)}
+				<section className={styles.section} aria-labelledby="packages-title">
+					<SectionHeading id="packages-title" label="03 / Packages" title="A place to start." />
+					<div className={styles.grid}>
+						{packages.map((pkg) => (
+							<article className={styles.card} key={pkg.title}>
+								<h3>{pkg.title}</h3>
+								<p className={styles.priceLabel}>Starting from</p>
+								<p className={styles.price}>{usd.format(pkg.startingPrice)} <small>USD</small></p>
+								<ul>{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
+							</article>
+						))}
+					</div>
+				</section>
+
+				<ClientReviews reviews={clientReviews} />
 
 				<section className={styles.section} aria-labelledby="process-title">
-					<SectionHeading id="process-title" label={showDrafts ? "04 / Process" : "03 / Process"} title="How it works." />
+					<SectionHeading id="process-title" label="04 / Process" title="How it works." />
 					<ol className={styles.steps}>
 						{processSteps.map((step, index) => (
 							<li key={step.title}>
@@ -165,10 +165,10 @@ export default function WorkWithUsPage() {
 
 				<section id="contact" className={`${styles.section} focus:outline-none`} aria-labelledby="contact-title" tabIndex={-1}>
 					<div className={styles.contact}>
-						<SectionHeading id="contact-title" label={showDrafts ? "05 / Contact" : "04 / Contact"} title="Let’s talk.">
+						<SectionHeading id="contact-title" label="05 / Contact" title="Let’s talk.">
 							<p>Tell us what you have in mind, even if it’s still taking shape.</p>
 						</SectionHeading>
-						{showDrafts ? <EnquiryForm /> : (
+						{showEnquiryForm ? <EnquiryForm /> : (
 							<a href={mailto} className={styles.textLink}>Say hi: {studioEmail} <RiArrowRightUpLine aria-hidden="true" /></a>
 						)}
 					</div>
