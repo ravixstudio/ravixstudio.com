@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { StudioFooter, StudioHeader } from "@/components/layout/studio-shell";
 import { processSteps, projects, services, studioEmail } from "@/components/work-with-us/content";
 import { EnquiryForm } from "@/components/work-with-us/enquiry-form";
 import { HeroMotion } from "@/components/work-with-us/hero-motion";
@@ -33,21 +34,6 @@ export const metadata: Metadata = {
 	twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
-function StudioBrand() {
-	return (
-		<Link className={styles.brand} href="/">
-			<svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
-				<rect x="2" y="2" width="36" height="36" rx="18" fill="#0f0f10" />
-				<path d="M2 13.5V7.5H20.5C25.7 7.5 30 11.8 30 17V18.3C30 21.9 27.5 25 24 25.8C23.2 26 22.9 26.9 23.4 27.5L35 42H26.8L13.6 26.5C11.9 24.4 13.4 21.3 16 21.3H18.5C20.6 21.3 22.4 19.6 22.4 17.4C22.4 15.3 20.6 13.5 18.5 13.5H2Z" fill="#fafafa" />
-				<circle cx="3.5" cy="26.5" r="2.6" fill="#EAB308" />
-				<circle cx="31" cy="4" r="3.2" fill="#3B82F6" />
-				<circle cx="37.5" cy="28.5" r="4.3" fill="#EF4444" />
-			</svg>
-			Ravix Studio
-		</Link>
-	);
-}
-
 function SectionHeading({ id, label, title, children }: {
 	id: string;
 	label: string;
@@ -70,16 +56,7 @@ export default function WorkWithUsPage() {
 	return (
 		<div className={styles.page}>
 			<Link className={styles.skipLink} href="#main">Skip to content</Link>
-			<header className={styles.header}>
-				<nav className={styles.wrap} aria-label="Work with us">
-					<StudioBrand />
-					<div className={styles.navLinks}>
-						<Link href="#work">Our work</Link>
-						<Link href="/writing">Writing</Link>
-					</div>
-					<Link className={styles.headerLink} href="#contact">Let’s talk <RiArrowRightUpLine aria-hidden="true" /></Link>
-				</nav>
-			</header>
+			<StudioHeader ctaHref="#contact" ctaLabel="Let’s talk →" />
 
 			<main id="main" className={`${styles.wrap} focus:outline-none`} tabIndex={-1}>
 				<section className={styles.hero} aria-labelledby="hero-title">
@@ -174,15 +151,7 @@ export default function WorkWithUsPage() {
 				</section>
 			</main>
 
-			<footer className={styles.footer}>
-				<div className={styles.wrap}>
-					<StudioBrand />
-					<nav aria-label="Footer">
-						<Link href="/writing">Writing</Link>
-						<a href={mailto}>{studioEmail}</a>
-					</nav>
-				</div>
-			</footer>
+			<StudioFooter />
 		</div>
 	);
 }

@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { HeroCollage } from "@/components/sections/hero-collage";
 import { ProductsSection } from "@/components/sections/products";
+import { StudioHeader } from "@/components/layout/studio-shell";
 import { packages, type ServicePackage } from "@/app/work-with-us/packages";
 
 function formatPackagePrice(pkg: ServicePackage) {
@@ -124,58 +125,7 @@ export default function Home() {
 				Skip to content
 			</a>
 			{/* Sticky Navigation */}
-			<header className="sticky top-0 z-40 border-b border-[#141413]/8 bg-[#f6f4ef]/88 backdrop-blur-md">
-				<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 sm:px-8">
-					<Link
-						href="/"
-						className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#141413]"
-					>
-						<span className="inline-flex gap-1" aria-hidden="true">
-							<span className="h-1.5 w-1.5 rounded-full bg-[#b94728]" />
-							<span className="h-1.5 w-1.5 rounded-full bg-[#2d5284]" />
-							<span className="h-1.5 w-1.5 rounded-full bg-[#0e5c3f]" />
-						</span>
-						Ravix Studio
-					</Link>
-
-					<nav
-						aria-label="Primary"
-						className="hidden items-center gap-7 text-[14px] text-[#5c5b56] md:flex"
-					>
-						<a
-							href="#products"
-							className="transition-colors hover:text-[#141413]"
-						>
-							Products
-						</a>
-						<a
-							href="#agenda"
-							className="transition-colors hover:text-[#141413]"
-						>
-							Open Source
-						</a>
-						<a
-							href="#consultancy"
-							className="transition-colors hover:text-[#141413]"
-						>
-							Consultancy
-						</a>
-						<Link
-							href="/writing"
-							className="transition-colors hover:text-[#141413]"
-						>
-							Writing
-						</Link>
-					</nav>
-
-					<Link
-						href="/work-with-us"
-						className="inline-flex h-9 items-center rounded-full bg-[#141413] px-4 text-[13px] font-medium text-[#f6f4ef] transition-colors hover:bg-[#2a2a28]"
-					>
-						Work with us →
-					</Link>
-				</div>
-			</header>
+			<StudioHeader homeAnchors />
 
 			<main id="main">
 				{/* Hero */}
