@@ -9,6 +9,7 @@ import { HeroMotion } from "@/components/work-with-us/hero-motion";
 import { clientReviews } from "@/components/work-with-us/reviews";
 import { siteUrl } from "@/lib/site";
 import { ClientReviews } from "./client-reviews";
+import { PackageCard } from "./package-card";
 import { packages } from "./packages";
 import styles from "./page.module.css";
 
@@ -31,12 +32,6 @@ export const metadata: Metadata = {
 	},
 	twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
-
-const usd = new Intl.NumberFormat("en-US", {
-	style: "currency",
-	currency: "USD",
-	maximumFractionDigits: 0,
-});
 
 function StudioBrand() {
 	return (
@@ -135,17 +130,21 @@ export default function WorkWithUsPage() {
 				</section>
 
 				<section className={styles.section} aria-labelledby="packages-title">
-					<SectionHeading id="packages-title" label="03 / Packages" title="A place to start." />
+					<SectionHeading id="packages-title" label="03 / Packages" title="A place to start.">
+						<p>These prices are estimates. We’ll talk through your project and agree on the exact price together before work begins.</p>
+					</SectionHeading>
 					<div className={styles.grid}>
 						{packages.map((pkg) => (
-							<article className={styles.card} key={pkg.title}>
-								<h3>{pkg.title}</h3>
-								<p className={styles.priceLabel}>Starting from</p>
-								<p className={styles.price}>{usd.format(pkg.startingPrice)} <small>USD</small></p>
-								<ul>{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-							</article>
+							<PackageCard key={pkg.title} details={pkg} />
 						))}
 					</div>
+					<section className={styles.packageOptions} aria-labelledby="package-options-title">
+						<div>
+							<h3 id="package-options-title">Need a different scope?</h3>
+							<p>These aren’t minimums or a fixed menu. Each package shows what’s included at that price. Ask for a custom quote, or tell us you’d like to book a call about your product.</p>
+						</div>
+						<Link className={styles.textLink} href="#contact">Let’s talk <RiArrowRightUpLine aria-hidden="true" /></Link>
+					</section>
 				</section>
 
 				<ClientReviews reviews={clientReviews} />
