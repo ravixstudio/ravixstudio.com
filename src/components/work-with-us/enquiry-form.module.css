@@ -24,8 +24,8 @@
 	box-sizing: border-box;
 	width: 100%;
 	border: 1px solid var(--line);
-	border-radius: 7px;
-	background: #13141a;
+	border-radius: 12px;
+	background: rgb(255 255 255 / 7%);
 	padding: 11px 13px;
 	color: var(--ink);
 	font-size: 1rem;
@@ -34,7 +34,7 @@
 .form textarea { resize: vertical; }
 .form select { padding-right: 26px; }
 .form select:invalid { color: var(--muted); }
-.form select option { color: var(--ink); }
+.form select option { background: var(--paper); color: var(--ink); }
 
 .trap {
 	position: absolute;
@@ -51,7 +51,7 @@
 	gap: 20px;
 	min-height: 46px;
 	padding: 10px 17px;
-	border-radius: 7px;
+	border-radius: 999px;
 	background: var(--ink);
 	color: var(--paper);
 	font-weight: 550;
@@ -59,6 +59,8 @@
 }
 
 .form button:disabled { opacity: 0.65; cursor: wait; }
+.form button:not(:disabled):hover { background: #e5e5e5; }
+.form button svg { width: 16px; height: 16px; }
 .status { font-size: 0.875rem; color: var(--ink); }
 .status:empty { position: absolute; }
 .status a { text-decoration: underline; text-underline-offset: 3px; }

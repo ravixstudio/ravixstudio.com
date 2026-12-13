@@ -1,8 +1,8 @@
+import { RiArrowDownLine, RiArrowRightUpLine } from "@remixicon/react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { LogoFullLight } from "@/components/icons";
 import { processSteps, projects, services, studioEmail } from "@/components/work-with-us/content";
 import { EnquiryForm } from "@/components/work-with-us/enquiry-form";
 import { HeroMotion } from "@/components/work-with-us/hero-motion";
@@ -36,6 +36,21 @@ const usd = new Intl.NumberFormat("en-US", {
 	maximumFractionDigits: 0,
 });
 
+function StudioBrand() {
+	return (
+		<Link className={styles.brand} href="/">
+			<svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
+				<rect x="2" y="2" width="36" height="36" rx="18" fill="#0f0f10" />
+				<path d="M2 13.5V7.5H20.5C25.7 7.5 30 11.8 30 17V18.3C30 21.9 27.5 25 24 25.8C23.2 26 22.9 26.9 23.4 27.5L35 42H26.8L13.6 26.5C11.9 24.4 13.4 21.3 16 21.3H18.5C20.6 21.3 22.4 19.6 22.4 17.4C22.4 15.3 20.6 13.5 18.5 13.5H2Z" fill="#fafafa" />
+				<circle cx="3.5" cy="26.5" r="2.6" fill="#EAB308" />
+				<circle cx="31" cy="4" r="3.2" fill="#3B82F6" />
+				<circle cx="37.5" cy="28.5" r="4.3" fill="#EF4444" />
+			</svg>
+			Ravix Studio
+		</Link>
+	);
+}
+
 function SectionHeading({ id, label, title, children }: {
 	id: string;
 	label: string;
@@ -57,23 +72,27 @@ export default function WorkWithUsPage() {
 
 	return (
 		<div className={styles.page}>
+			<a className={styles.skipLink} href="#main">Skip to content</a>
 			<header className={styles.header}>
 				<nav className={styles.wrap} aria-label="Work with us">
-					<Link href="/" aria-label="Ravix Studio home"><LogoFullLight className={styles.logo} /></Link>
-					<a className={styles.headerLink} href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+					<StudioBrand />
+					<div className={styles.navLinks}>
+						<a href="#work">Our work</a>
+						<Link href="/writing">Writing</Link>
+					</div>
+					<a className={styles.headerLink} href="#contact">Let’s talk <RiArrowRightUpLine aria-hidden="true" /></a>
 				</nav>
 			</header>
 
-			<main className={styles.wrap}>
+			<main id="main" className={styles.wrap}>
 				<section className={styles.hero} aria-labelledby="hero-title">
-					<div className={styles.heroArt} aria-hidden="true"><i /><i /><i /><i /></div>
 					<HeroMotion>
-						<p className={styles.eyebrow}><span /> Work with us</p>
-						<h1 id="hero-title">Let’s build<br /> <em>your next thing.</em></h1>
+						<p className={styles.eyebrow}><span className={styles.dots} aria-hidden="true"><i /><i /><i /></span> Work with us</p>
+						<h1 id="hero-title">Let’s build <span>your next thing.</span></h1>
 						<p className={styles.lede}>We build Mac apps, iOS apps and premium marketing websites for founders.</p>
 						<div className={styles.actions}>
-							<a className={styles.primary} href="#contact">Tell us about your project <span aria-hidden="true">↗</span></a>
-							<a className={styles.textLink} href="#work">See our work <span aria-hidden="true">↓</span></a>
+							<a className={styles.primary} href="#contact">Tell us about your project <RiArrowRightUpLine aria-hidden="true" /></a>
+							<a className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></a>
 						</div>
 					</HeroMotion>
 				</section>
@@ -98,7 +117,7 @@ export default function WorkWithUsPage() {
 					<div className={styles.workList}>
 						{projects.map((project) => (
 							<article className={styles.project} key={project.name}>
-								<div className={[styles.projectImage, project.height > project.width ? styles.projectPortrait : ""].join(" ")}>
+								<div className={`${styles.projectImage} ${styles[project.imageTone]}`}>
 									<Image src={project.image} alt={project.alt} width={project.width} height={project.height} unoptimized />
 								</div>
 								<div className={styles.projectCopy}>
@@ -106,7 +125,7 @@ export default function WorkWithUsPage() {
 									<h3>{project.name}</h3>
 									<p>{project.description}</p>
 									<p className={styles.built}>{project.built}</p>
-									<a href={project.href} className={styles.textLink}>Visit {project.name} <span aria-hidden="true">↗</span></a>
+									<a href={project.href} className={styles.textLink}>Visit {project.name} <RiArrowRightUpLine aria-hidden="true" /></a>
 								</div>
 							</article>
 						))}
@@ -150,7 +169,7 @@ export default function WorkWithUsPage() {
 							<p>Tell us what you have in mind, even if it’s still taking shape.</p>
 						</SectionHeading>
 						{showDrafts ? <EnquiryForm /> : (
-							<a href={mailto} className={styles.textLink}>Say hi: {studioEmail} <span aria-hidden="true">↗</span></a>
+							<a href={mailto} className={styles.textLink}>Say hi: {studioEmail} <RiArrowRightUpLine aria-hidden="true" /></a>
 						)}
 					</div>
 				</section>
@@ -158,8 +177,11 @@ export default function WorkWithUsPage() {
 
 			<footer className={styles.footer}>
 				<div className={styles.wrap}>
-					<Link href="/">Ravix Studio</Link>
-					<a href={mailto}>{studioEmail}</a>
+					<StudioBrand />
+					<nav aria-label="Footer">
+						<Link href="/writing">Writing</Link>
+						<a href={mailto}>{studioEmail}</a>
+					</nav>
 				</div>
 			</footer>
 		</div>

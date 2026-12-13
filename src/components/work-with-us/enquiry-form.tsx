@@ -1,5 +1,6 @@
 "use client";
 
+import { RiArrowRightUpLine } from "@remixicon/react";
 import { useState, type FormEvent } from "react";
 import { projectTypes, studioEmail } from "./content";
 import styles from "./enquiry-form.module.css";
@@ -59,7 +60,7 @@ export function EnquiryForm() {
 				<label>Leave this empty<input name="companyWebsite" tabIndex={-1} autoComplete="off" /></label>
 			</div>
 			<button type="submit" disabled={status.kind === "sending"}>
-				{status.kind === "sending" ? "Sending…" : "Send enquiry"} <span aria-hidden="true">↗</span>
+				{status.kind === "sending" ? "Sending…" : "Send enquiry"} <RiArrowRightUpLine aria-hidden="true" />
 			</button>
 			<p role="status" className={styles.status}>
 				{status.message}
