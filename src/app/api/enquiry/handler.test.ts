@@ -32,6 +32,35 @@ test("rejects invalid input and quietly discards a filled honeypot", async () =>
 	equal(calls, 0);
 });
 
+test("cancels a body without Content-Length as soon as it exceeds the byte limit", async () => {
+	let pulls = 0;
+	let cancelled = false;
+	let calls = 0;
+	const chunk = new TextEncoder().encode("é".repeat(6001));
+	const body = new ReadableStream<Uint8Array>({
+		pull(controller) {
+			pulls++;
+			if (pulls <= 2) controller.enqueue(chunk);
+			else controller.close();
+		},
+		cancel() {
+			cancelled = true;
+		},
+	}, { highWaterMark: 0 });
+	const init = { method: "POST", body, duplex: "half" } as const;
+	const input = new Request("http://localhost/api/enquiry", init);
+	const handler = createEnquiryHandler(() => settings, async () => {
+		calls++;
+		return new Response(null, { status: 201 });
+	});
+
+	equal(input.headers.has("Content-Length"), false);
+	equal((await handler(input)).status, 413);
+	equal(pulls, 2);
+	equal(cancelled, true);
+	equal(calls, 0);
+});
+
 test("sends plain text to the configured inbox with the visitor as Reply-To", async () => {
 	let calls = 0;
 	const handler = createEnquiryHandler(() => settings, async (url, init) => {

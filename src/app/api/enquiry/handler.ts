@@ -19,6 +19,30 @@ function readText(body: Record<string, unknown>, field: string, max: number) {
 	return value.length <= max ? value : undefined;
 }
 
+async function readBody(request: Request) {
+	if (Number(request.headers.get("content-length")) > BODY_LIMIT) return null;
+	if (!request.body) return "";
+
+	const reader = request.body.getReader();
+	const decoder = new TextDecoder();
+	let bytes = 0;
+	let text = "";
+	try {
+		while (true) {
+			const { done, value } = await reader.read();
+			if (done) return text + decoder.decode();
+			bytes += value.byteLength;
+			if (bytes > BODY_LIMIT) {
+				void reader.cancel().catch(() => {});
+				return null;
+			}
+			text += decoder.decode(value, { stream: true });
+		}
+	} finally {
+		reader.releaseLock();
+	}
+}
+
 export function createEnquiryHandler(config: () => DeliveryConfig, deliver = globalThis.fetch) {
 	const rate = new Map<string, { count: number; expires: number }>();
 
@@ -43,11 +67,8 @@ export function createEnquiryHandler(config: () => DeliveryConfig, deliver = glo
 
 		let raw: unknown;
 		try {
-			if (Number(request.headers.get("content-length")) > BODY_LIMIT) {
-				return reply(413, "Your message is too long.");
-			}
-			const text = await request.text();
-			if (text.length > BODY_LIMIT) return reply(413, "Your message is too long.");
+			const text = await readBody(request);
+			if (text === null) return reply(413, "Your message is too long.");
 			raw = JSON.parse(text);
 		} catch {
 			return reply(400, "We couldn’t read your message. Please try again.");
