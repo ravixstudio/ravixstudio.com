@@ -1,273 +1,334 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
-import {
-	RiArrowDownLine,
-	RiArrowRightUpLine,
-	RiCheckLine,
-	RiDiscordFill,
-	RiErrorWarningLine,
-	RiMailAddLine,
-	RiTwitterXFill,
-} from '@remixicon/react';
-import { Products } from '@/components/sections/products';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { HeroCollage } from "@/components/sections/hero-collage";
+import { ProductsSection } from "@/components/sections/products";
 
-const BUTTON_LABELS = ['Join newsletter', 'Subscribing...', 'Subscribed'];
-
-const PRINCIPLES = [
+const PILLARS = [
 	{
-		num: '01',
-		title: 'Native first',
-		body: 'Small, fast apps built directly for macOS and iOS instead of heavy browser wrappers.',
+		num: "01 / PRODUCTS & SAAS",
+		title: "Practical digital products",
+		body: "Focused Mac utilities and SaaS tools built only when a problem is well understood — simple, reliable, and easy to adopt without unnecessary features.",
+		footer: "KeyTone · KeyQuite · Moneta →",
+		href: "#products",
+		external: false,
 	},
 	{
-		num: '02',
-		title: 'Private by default',
-		body: 'Zero keystrokes stored, no noisy popups, and clear controls over what stays on your device.',
+		num: "02 / OPEN SOURCE",
+		title: "Built in the open",
+		body: "Maintainable open-source software with transparent decisions, clear documentation, and predictable behavior — treated as a core responsibility, never an afterthought.",
+		footer: "GitHub & Community →",
+		href: "https://github.com/ravixstudio",
+		external: true,
 	},
 	{
-		num: '03',
-		title: 'Signed and cared for',
-		body: 'Every Mac release is Developer ID-signed and notarized by Apple, with quiet updates.',
+		num: "03 / CONSULTANCY",
+		title: "Technical partnership",
+		body: "We partner with early-stage startups and SMEs to design, build, and scale production systems — owning technical execution so founders can focus on growth.",
+		footer: "hey@ravixstudio.com →",
+		href: "mailto:hey@ravixstudio.com",
+		external: false,
 	},
 ];
 
-function RavixMark({ className = 'h-7 w-7' }: { className?: string }) {
-	return (
-		<svg
-			viewBox='0 0 42 42'
-			fill='none'
-			xmlns='http://www.w3.org/2000/svg'
-			className={className}
-			aria-hidden='true'
-		>
-			<rect x='2' y='2' width='36' height='36' rx='18' fill='#0f0f10' />
-			<path
-				d='M2 13.5V7.5H20.5C25.7 7.5 30 11.8 30 17V18.3C30 21.9 27.5 25 24 25.8C23.2 26 22.9 26.9 23.4 27.5L35 42H26.8L13.6 26.5C11.9 24.4 13.4 21.3 16 21.3H18.5C20.6 21.3 22.4 19.6 22.4 17.4C22.4 15.3 20.6 13.5 18.5 13.5H2Z'
-				fill='#fafafa'
-			/>
-			<circle cx='3.5' cy='26.5' r='2.6' fill='#EAB308' />
-			<circle cx='31' cy='4' r='3.2' fill='#3B82F6' />
-			<circle cx='37.5' cy='28.5' r='4.3' fill='#EF4444' />
-		</svg>
-	);
-}
+const VALUES = [
+	{
+		title: "Clarity",
+		body: "Simple, understandable systems over clever complexity.",
+	},
+	{
+		title: "Quality",
+		body: "Production-ready engineering standards in every release.",
+	},
+	{
+		title: "Openness",
+		body: "Shared knowledge, public repos, and transparent work.",
+	},
+	{
+		title: "Practicality",
+		body: "Solving real operational problems over theoretical ones.",
+	},
+];
 
 export default function Home() {
-	const currentYear = new Date().getFullYear();
 	const reduceMotion = useReducedMotion();
-	const [email, setEmail] = useState('');
-	const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-	const [message, setMessage] = useState('');
+	const [email, setEmail] = useState("");
+	const [status, setStatus] = useState<
+		"idle" | "loading" | "success" | "error"
+	>("idle");
+	const [message, setMessage] = useState("");
 
-	const buttonLabel =
-		status === 'loading'
-			? 'Subscribing...'
-			: status === 'success'
-				? 'Subscribed'
-				: 'Join newsletter';
+	const fadeUp = (delay = 0) =>
+		reduceMotion
+			? {
+					initial: false as const,
+					animate: { opacity: 1, y: 0 },
+					transition: { duration: 0 },
+				}
+			: {
+					initial: { opacity: 0, y: 16 },
+					whileInView: { opacity: 1, y: 0 },
+					viewport: { once: true, amount: 0.2 },
+					transition: {
+						duration: 0.55,
+						delay,
+						ease: [0.16, 1, 0.3, 1] as const,
+					},
+				};
 
-	const handleNewsletterSubmit = async (e: React.FormEvent) => {
+	const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		if (!email || status === 'loading') return;
-
-		setStatus('loading');
-		setMessage('');
+		if (!email) return;
+		setStatus("loading");
+		setMessage("");
 
 		try {
-			const response = await fetch('/api/newsletter', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+			const response = await fetch("/api/newsletter", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email }),
 			});
-			const data = await response.json().catch(() => ({}));
-
+			const data = await response.json();
 			if (response.ok) {
-				setStatus('success');
+				setStatus("success");
 				setMessage(
-					typeof data.message === 'string'
-						? data.message
-						: 'Check your inbox to confirm your subscription.',
+					data.message || "You're subscribed. We'll write when we ship.",
 				);
-				setEmail('');
+				setEmail("");
 			} else {
-				setStatus('error');
-				setMessage(
-					response.status === 403 || response.status === 429
-						? 'Too many attempts. Please try again in a few minutes.'
-						: typeof data.error === 'string'
-							? data.error
-							: 'Something went wrong. Please try again.',
-				);
+				setStatus("error");
+				setMessage(data.error || "Something went wrong. Please try again.");
 			}
 		} catch {
-			setStatus('error');
-			setMessage('Failed to subscribe. Please try again.');
+			setStatus("error");
+			setMessage("Unable to subscribe right now. Please try again.");
 		}
 	};
 
-	const fadeUp = (delay = 0) => ({
-		initial: reduceMotion ? false : { opacity: 0, y: 18 },
-		animate: { opacity: 1, y: 0 },
-		transition: { duration: 0.6, delay: reduceMotion ? 0 : delay, ease: [0.16, 1, 0.3, 1] as const },
-	});
-
 	return (
-		<div className='min-h-screen bg-[#fafafa] text-[#0f0f10] selection:bg-[#0f0f10] selection:text-white'>
+		<div className="min-h-screen bg-[#f6f4ef] text-[#141413]">
 			<a
-				href='#main'
-				className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#0f0f10] focus:px-4 focus:py-2 focus:text-sm focus:text-white'
+				href="#main"
+				className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#141413] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#f6f4ef]"
 			>
 				Skip to content
 			</a>
-
-			{/* Floating minimal navigation */}
-			<header className='sticky top-0 z-40 px-4 pt-4 sm:px-6'>
-				<nav
-					aria-label='Main navigation'
-					className='mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-black/[0.08] bg-white/85 px-4 shadow-[0_6px_24px_rgba(15,15,16,0.04)] backdrop-blur-md sm:px-5'
-				>
+			{/* Sticky Navigation */}
+			<header className="sticky top-0 z-40 border-b border-[#141413]/8 bg-[#f6f4ef]/88 backdrop-blur-md">
+				<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 sm:px-8">
 					<Link
-						href='/'
-						className='inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#0f0f10]'
+						href="/"
+						className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#141413]"
 					>
-						<RavixMark className='h-7 w-7' />
-						<span>Ravix Studio</span>
+						<span className="inline-flex gap-1" aria-hidden="true">
+							<span className="h-1.5 w-1.5 rounded-full bg-[#b94728]" />
+							<span className="h-1.5 w-1.5 rounded-full bg-[#2d5284]" />
+							<span className="h-1.5 w-1.5 rounded-full bg-[#0e5c3f]" />
+						</span>
+						Ravix Studio
 					</Link>
 
-					<div className='hidden items-center gap-7 text-sm text-[#66666b] sm:flex'>
-						<a href='#products' className='transition-colors hover:text-[#0f0f10]'>
+					<nav
+						aria-label="Primary"
+						className="hidden items-center gap-7 text-[14px] text-[#5c5b56] md:flex"
+					>
+						<a
+							href="#products"
+							className="transition-colors hover:text-[#141413]"
+						>
 							Products
 						</a>
-						<Link href='/writing' className='transition-colors hover:text-[#0f0f10]'>
+						<a
+							href="#agenda"
+							className="transition-colors hover:text-[#141413]"
+						>
+							Open Source
+						</a>
+						<a
+							href="#consultancy"
+							className="transition-colors hover:text-[#141413]"
+						>
+							Consultancy
+						</a>
+						<Link
+							href="/writing"
+							className="transition-colors hover:text-[#141413]"
+						>
 							Writing
 						</Link>
-						<a href='#newsletter' className='transition-colors hover:text-[#0f0f10]'>
-							Newsletter
-						</a>
-					</div>
+					</nav>
 
 					<a
-						href='#products'
-						className='inline-flex items-center gap-1.5 rounded-full bg-[#0f0f10] px-4 py-2 text-xs font-medium text-white transition-all hover:bg-[#26262a] active:scale-[0.98] sm:text-[13px]'
+						href="mailto:hey@ravixstudio.com"
+						className="inline-flex h-9 items-center rounded-full bg-[#141413] px-4 text-[13px] font-medium text-[#f6f4ef] transition-colors hover:bg-[#2a2a28]"
 					>
-						Explore apps
-						<RiArrowDownLine className='h-3.5 w-3.5' aria-hidden='true' />
+						Work with us →
 					</a>
-				</nav>
+				</div>
 			</header>
 
-			<main id='main'>
+			<main id="main">
 				{/* Hero */}
-				<section className='px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28 lg:pt-36'>
-					<div className='mx-auto flex max-w-4xl flex-col items-center text-center'>
-						<motion.div
-							{...fadeUp(0.04)}
-							className='inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-medium text-[#55555b] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
-						>
-							<span className='flex items-center gap-1' aria-hidden='true'>
-								<span className='h-1.5 w-1.5 rounded-full bg-[#3B82F6]' />
-								<span className='h-1.5 w-1.5 rounded-full bg-[#EF4444]' />
-								<span className='h-1.5 w-1.5 rounded-full bg-[#EAB308]' />
-							</span>
-							Independent software studio
-						</motion.div>
-
-						<motion.h1
-							{...fadeUp(0.1)}
-							className='mt-8 text-[44px] font-medium leading-[1.03] tracking-[-0.045em] text-[#0f0f10] sm:text-[64px] lg:text-[80px]'
-						>
-							Small apps that feel{' '}
-							<span className='text-[#71717a]'>right at home.</span>
-						</motion.h1>
-
-						<motion.p
-							{...fadeUp(0.18)}
-							className='mt-7 max-w-xl text-base leading-relaxed text-[#66666b] sm:text-xl sm:leading-relaxed'
-						>
-							We design and build focused tools for your Mac and phone. Fast,
-							private, and made to stay out of your way.
-						</motion.p>
-
-						<motion.div
-							{...fadeUp(0.24)}
-							className='mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row'
-						>
-							<a
-								href='#products'
-								className='inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0f0f10] px-7 py-3.5 text-sm font-medium text-white shadow-[0_10px_24px_rgba(15,15,16,0.16)] transition-all hover:-translate-y-0.5 hover:bg-[#232328] sm:w-auto'
+				<section className="mx-auto max-w-[1200px] px-6 pt-14 pb-16 sm:px-8 lg:pt-20 lg:pb-24">
+					<div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+						<div>
+							<motion.p
+								{...fadeUp(0)}
+								className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]"
 							>
-								See our apps
-								<RiArrowDownLine className='h-4 w-4' aria-hidden='true' />
-							</a>
-							<Link
-								href='/writing'
-								className='inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-7 py-3.5 text-sm font-medium text-[#0f0f10] transition-all hover:-translate-y-0.5 hover:border-black/20 hover:bg-[#f5f5f5] sm:w-auto'
-							>
-								Engineering notes
-								<RiArrowRightUpLine className='h-4 w-4 text-[#66666b]' aria-hidden='true' />
-							</Link>
-						</motion.div>
+								<span className="h-1.5 w-1.5 rounded-full bg-[#b94728]" />
+								Products · Open Source · Technical Consultancy
+							</motion.p>
 
-						<motion.div
-							{...fadeUp(0.32)}
-							className='mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs text-[#66666b]'
-						>
-							<span className='rounded-full border border-black/[0.07] bg-white px-3.5 py-1.5'>
-								KeyTone for Mac
-							</span>
-							<span className='rounded-full border border-black/[0.07] bg-white px-3.5 py-1.5'>
-								KeyQuite for Mac
-							</span>
-							<span className='rounded-full border border-black/[0.07] bg-white px-3.5 py-1.5'>
-								Moneta for iOS
-							</span>
-						</motion.div>
+							<motion.h1
+								{...fadeUp(0.06)}
+								className="mt-5 text-[48px] font-medium leading-[0.98] tracking-[-0.045em] text-[#141413] sm:text-[64px] lg:text-[74px]"
+							>
+								Software that
+								<br />
+								removes{" "}
+								<span className="font-serif text-[1.08em] font-normal italic tracking-[-0.02em] text-[#3a3936]">
+									friction.
+								</span>
+							</motion.h1>
+
+							<motion.p
+								{...fadeUp(0.12)}
+								className="mt-6 max-w-[46ch] text-[16.5px] leading-[1.65] text-[#5c5b56] sm:text-[17.5px]"
+							>
+								Many good ideas struggle because building and maintaining
+								technology is complex and fragmented. Ravix Studio designs,
+								builds, and supports practical digital systems — through our own
+								products, open-source engineering, and hands-on technical
+								consultancy.
+							</motion.p>
+
+							<motion.div
+								{...fadeUp(0.18)}
+								className="mt-8 flex flex-wrap items-center gap-3"
+							>
+								<a
+									href="#products"
+									className="inline-flex h-11 items-center gap-2 rounded-full bg-[#141413] px-5 text-[14px] font-medium text-[#f6f4ef] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#292927]"
+								>
+									Explore our products ↓
+								</a>
+								<a
+									href="#consultancy"
+									className="inline-flex h-11 items-center rounded-full border border-[#141413]/14 bg-white/80 px-5 text-[14px] font-medium text-[#141413] transition-colors hover:bg-white"
+								>
+									Partner with us
+								</a>
+							</motion.div>
+						</div>
+
+						<HeroCollage />
 					</div>
 				</section>
 
-				{/* Products */}
-				<Products />
+				{/* Agenda & Reinforcing Engine */}
+				<section
+					id="agenda"
+					className="border-y border-[#141413]/9 bg-[#f6f4ef] py-16 lg:py-24"
+				>
+					<div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+						<div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+							<motion.div {...fadeUp(0)}>
+								<p className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]">
+									How Ravix Studio works
+								</p>
+								<h2 className="mt-3 text-[34px] font-medium leading-[1.06] tracking-[-0.035em] text-[#141413] sm:text-[44px]">
+									Three aligned fronts.
+									<br />
+									One reinforcing engine.
+								</h2>
+							</motion.div>
+							<motion.p
+								{...fadeUp(0.08)}
+								className="text-[15.5px] leading-[1.68] text-[#5c5b56]"
+							>
+								None of these areas exist in isolation. Open source raises our
+								engineering bar, products fund long-term independence, and
+								consultancy keeps us grounded in real business problems.
+							</motion.p>
+						</div>
 
-				{/* Craft principles */}
-				<section className='border-t border-black/[0.07] px-5 py-20 sm:px-8 sm:py-28'>
-					<div className='mx-auto max-w-6xl'>
-						<motion.div
-							className='max-w-xl'
-							initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true, amount: 0.4 }}
-							transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-						>
-							<p className='font-mono text-xs uppercase tracking-[0.16em] text-[#66666b]'>
-								How we build
+						<div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+							{PILLARS.map((pillar, i) => (
+								<motion.div
+									key={pillar.num}
+									{...fadeUp(0.06 * i)}
+									className="flex flex-col justify-between rounded-[22px] border border-[#141413]/9 bg-white p-7 shadow-[0_8px_24px_rgba(20,20,19,0.03)]"
+								>
+									<div>
+										<span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5c5b56]">
+											{pillar.num}
+										</span>
+										<h3 className="mt-3 text-[21px] font-medium tracking-[-0.025em] text-[#141413]">
+											{pillar.title}
+										</h3>
+										<p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#5c5b56]">
+											{pillar.body}
+										</p>
+									</div>
+									<a
+										href={pillar.href}
+										target={pillar.external ? "_blank" : undefined}
+										rel={pillar.external ? "noopener noreferrer" : undefined}
+										className="mt-6 inline-block font-mono text-[11.5px] font-medium text-[#141413] underline-offset-4 hover:underline"
+									>
+										{pillar.footer}
+									</a>
+								</motion.div>
+							))}
+						</div>
+					</div>
+				</section>
+
+				{/* Product Exhibition Chapters */}
+				<ProductsSection />
+
+				{/* Values & Technical Consultancy */}
+				<section
+					id="consultancy"
+					className="border-t border-[#141413]/9 py-16 lg:py-24"
+				>
+					<div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-10 px-6 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+						<motion.div {...fadeUp(0)}>
+							<p className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#5c5b56]">
+								Studio values &amp; consultancy
 							</p>
-							<h2 className='mt-3 text-3xl font-medium tracking-[-0.04em] text-[#0f0f10] sm:text-4xl'>
-								Fewer features. Better details.
+							<h2 className="mt-3 text-[34px] font-medium leading-[1.06] tracking-[-0.035em] text-[#141413] sm:text-[42px]">
+								Usefulness, sustainability, and trust.
 							</h2>
+							<p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#5c5b56]">
+								Based in India, partnering with startups and product teams
+								worldwide. Need a dependable technical partner for your product
+								or open-source stack?
+							</p>
+							<div className="mt-7">
+								<a
+									href="mailto:hey@ravixstudio.com"
+									className="inline-flex h-11 items-center gap-2 rounded-full bg-[#141413] px-5 text-[14px] font-medium text-[#f6f4ef] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#292927]"
+								>
+									Start a conversation →
+								</a>
+							</div>
 						</motion.div>
 
-						<div className='mt-12 grid gap-8 md:grid-cols-3'>
-							{PRINCIPLES.map((item, i) => (
+						<div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+							{VALUES.map((item, i) => (
 								<motion.div
-									key={item.num}
-									className='border-t border-black/[0.08] pt-6'
-									initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.3 }}
-									transition={{
-										duration: 0.5,
-										delay: reduceMotion ? 0 : i * 0.08,
-										ease: [0.16, 1, 0.3, 1],
-									}}
+									key={item.title}
+									{...fadeUp(0.05 * i)}
+									className="rounded-[18px] border border-[#141413]/9 bg-white p-6"
 								>
-									<span className='font-mono text-xs text-[#71717a]'>{item.num}</span>
-									<h3 className='mt-3 text-lg font-medium tracking-[-0.02em] text-[#0f0f10]'>
+									<h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[#141413]">
 										{item.title}
 									</h3>
-									<p className='mt-2 text-sm leading-relaxed text-[#66666b]'>
+									<p className="mt-1.5 text-[14px] leading-[1.58] text-[#5c5b56]">
 										{item.body}
 									</p>
 								</motion.div>
@@ -275,146 +336,94 @@ export default function Home() {
 						</div>
 					</div>
 				</section>
-
-				{/* Newsletter */}
-				<section
-					id='newsletter'
-					className='scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28'
-				>
-					<motion.div
-						className='relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-[#0f0f10] px-6 py-12 text-white shadow-[0_24px_60px_rgba(15,15,16,0.14)] sm:px-12 sm:py-16'
-						initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, amount: 0.25 }}
-						transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-					>
-						<div className='grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]'>
-							<div>
-								<p className='font-mono text-xs uppercase tracking-[0.16em] text-neutral-400'>
-									Newsletter
-								</p>
-								<h2 className='mt-3 text-3xl font-medium tracking-[-0.04em] text-white sm:text-4xl'>
-									Hear when the next app drops.
-								</h2>
-								<p className='mt-3 max-w-md text-sm leading-relaxed text-neutral-400 sm:text-base'>
-									Short notes on new releases and what we are building next. No spam, ever.
-								</p>
-							</div>
-
-							<form onSubmit={handleNewsletterSubmit} className='w-full'>
-								<div className='flex flex-col gap-3 sm:flex-row'>
-									<label htmlFor='newsletter-email' className='sr-only'>
-										Email address
-									</label>
-									<input
-										id='newsletter-email'
-										type='email'
-										required
-										placeholder='you@example.com'
-										value={email}
-										onChange={e => {
-											setEmail(e.target.value);
-											if (status === 'error') {
-												setStatus('idle');
-												setMessage('');
-											}
-										}}
-										disabled={status === 'loading' || status === 'success'}
-										className='w-full rounded-full border border-white/15 bg-white/[0.07] px-5 py-3.5 text-sm text-white placeholder:text-neutral-500 focus:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 disabled:cursor-not-allowed disabled:opacity-50'
-									/>
-									<button
-										type='submit'
-										disabled={status === 'loading' || status === 'success'}
-										className='inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-[#0f0f10] transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60'
-									>
-										{status === 'success' ? (
-											<RiCheckLine className='h-4 w-4' aria-hidden='true' />
-										) : (
-											<RiMailAddLine className='h-4 w-4' aria-hidden='true' />
-										)}
-										<span className='grid justify-items-center'>
-											{BUTTON_LABELS.map(label => (
-												<span
-													key={label}
-													aria-hidden={label !== buttonLabel}
-													className={`col-start-1 row-start-1 ${label === buttonLabel ? '' : 'invisible'}`}
-												>
-													{label}
-												</span>
-											))}
-										</span>
-									</button>
-								</div>
-
-								<AnimatePresence>
-									{message && (
-										<motion.p
-											initial={reduceMotion ? false : { opacity: 0, y: -6 }}
-											animate={{ opacity: 1, y: 0 }}
-											exit={{ opacity: 0, y: -6 }}
-											className={`mt-3 flex items-center gap-2 text-xs sm:text-sm ${
-												status === 'success' ? 'text-emerald-400' : 'text-red-400'
-											}`}
-										>
-											{status === 'success' ? (
-												<RiCheckLine className='h-4 w-4 shrink-0' />
-											) : (
-												<RiErrorWarningLine className='h-4 w-4 shrink-0' />
-											)}
-											{message}
-										</motion.p>
-									)}
-								</AnimatePresence>
-							</form>
-						</div>
-					</motion.div>
-				</section>
 			</main>
 
-			{/* Footer */}
-			<footer className='border-t border-black/[0.07] px-5 py-12 sm:px-8'>
-				<div className='mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between'>
-					<div className='flex items-center gap-2.5'>
-						<RavixMark className='h-6 w-6' />
-						<span className='text-sm font-medium text-[#0f0f10]'>Ravix Studio</span>
-						<span className='text-xs text-[#71717a]'>· © {currentYear}</span>
+			{/* Dark Charcoal Dispatch Footer */}
+			<footer id="dispatch" className="bg-[#141413] text-[#f6f4ef]">
+				<div className="mx-auto max-w-[1200px] px-6 py-16 sm:px-8 lg:py-20">
+					<div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1fr_auto]">
+						<div>
+							<h2 className="text-[36px] font-medium leading-[1.06] tracking-[-0.035em] sm:text-[46px]">
+								Notes when we ship
+								<br />
+								something{" "}
+								<span className="font-serif font-normal italic text-[#d5d2c8]">
+									useful.
+								</span>
+							</h2>
+							<p className="mt-3 max-w-[42ch] text-[14.5px] leading-relaxed text-[#a6a49d]">
+								Release notes, open-source updates, and engineering writeups —
+								never spam.
+							</p>
+						</div>
+
+						<div className="w-full lg:w-auto">
+							<form
+								onSubmit={handleSubmit}
+								className="flex flex-col gap-2.5 sm:flex-row"
+							>
+								<label htmlFor="dispatch-email" className="sr-only">
+									Email address
+								</label>
+								<input
+									id="dispatch-email"
+									type="email"
+									required
+									value={email}
+									onChange={(e) => setEmail(e.target.value)}
+									placeholder="you@domain.com"
+									disabled={status === "loading"}
+									className="h-12 w-full rounded-full border border-white/15 bg-white/8 px-5 text-[14px] text-[#f6f4ef] placeholder:text-[#8f8d87] focus:border-white/40 focus:outline-none sm:w-[270px]"
+								/>
+								<button
+									type="submit"
+									disabled={status === "loading"}
+									className="h-12 shrink-0 cursor-pointer rounded-full bg-[#f6f4ef] px-6 text-[14px] font-semibold text-[#141413] transition-colors hover:bg-white disabled:opacity-60"
+								>
+									{status === "loading" ? "Subscribing…" : "Subscribe"}
+								</button>
+							</form>
+							{message && (
+								<p
+									role="status"
+									className={`mt-2.5 text-[13px] ${
+										status === "error" ? "text-red-300" : "text-emerald-300"
+									}`}
+								>
+									{message}
+								</p>
+							)}
+						</div>
 					</div>
 
-					<nav aria-label='Footer' className='flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#66666b]'>
-						<a href='https://keytone.ravixstudio.com/' target='_blank' rel='noopener noreferrer' className='hover:text-[#0f0f10]'>
-							KeyTone
-						</a>
-						<a href='https://keyquite.ravixstudio.com/' target='_blank' rel='noopener noreferrer' className='hover:text-[#0f0f10]'>
-							KeyQuite
-						</a>
-						<a href='https://moneta.ravixstudio.com/' target='_blank' rel='noopener noreferrer' className='hover:text-[#0f0f10]'>
-							Moneta
-						</a>
-						<Link href='/writing' className='hover:text-[#0f0f10]'>
-							Writing
-						</Link>
-						<a
-							href='https://discord.gg/PkX5csktKG'
-							target='_blank'
-							rel='noopener noreferrer'
-							className='inline-flex items-center gap-1 hover:text-[#0f0f10]'
-						>
-							<RiDiscordFill className='h-3.5 w-3.5' aria-hidden='true' />
-							Discord
-						</a>
-						<a
-							href='https://x.com/ravixstudio'
-							target='_blank'
-							rel='noopener noreferrer'
-							className='inline-flex items-center gap-1 hover:text-[#0f0f10]'
-						>
-							<RiTwitterXFill className='h-3.5 w-3.5' aria-hidden='true' />
-							@ravixstudio
-						</a>
-						<a href='mailto:hey@ravixstudio.com' className='hover:text-[#0f0f10]'>
-							hey@ravixstudio.com
-						</a>
-					</nav>
+					<div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.11em] text-[#8f8d87] sm:flex-row sm:items-center">
+						<span>© {new Date().getFullYear()} Ravix Studio</span>
+						<div className="flex flex-wrap items-center gap-4">
+							<a href="#products" className="hover:text-[#f6f4ef]">
+								Products
+							</a>
+							<a
+								href="https://github.com/ravixstudio"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="hover:text-[#f6f4ef]"
+							>
+								Open Source
+							</a>
+							<a href="#consultancy" className="hover:text-[#f6f4ef]">
+								Consultancy
+							</a>
+							<Link href="/writing" className="hover:text-[#f6f4ef]">
+								Writing
+							</Link>
+							<a
+								href="mailto:hey@ravixstudio.com"
+								className="hover:text-[#f6f4ef]"
+							>
+								hey@ravixstudio.com
+							</a>
+						</div>
+					</div>
 				</div>
 			</footer>
 		</div>

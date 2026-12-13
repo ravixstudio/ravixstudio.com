@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-	--background: #fafafa;
-	--foreground: #0f0f10;
-	--muted: #66666b;
+	--background: #f6f4ef;
+	--foreground: #141413;
+	--muted: #5c5b56;
 	--surface: #ffffff;
-	--line: rgba(15, 15, 16, 0.08);
+	--line: rgba(20, 20, 19, 0.09);
 }
 
 @theme inline {
@@ -13,11 +13,12 @@
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-dm-sans);
 	--font-mono: var(--font-dm-mono);
+	--font-serif: var(--font-instrument-serif);
 }
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: 96px;
+	scroll-padding-top: 88px;
 }
 
 body {
