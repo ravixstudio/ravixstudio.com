@@ -1,14 +1,19 @@
 "use client";
 
 import { RiArrowRightUpLine } from "@remixicon/react";
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { projectTypes, studioEmail } from "./content";
 import styles from "./enquiry-form.module.css";
 
 type Status = { kind: "idle" | "sending" | "success" | "error"; message?: string };
 
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function EnquiryForm() {
 	const [status, setStatus] = useState<Status>({ kind: "idle" });
+	const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
 
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -34,7 +39,7 @@ export function EnquiryForm() {
 	}
 
 	return (
-		<form method="post" action="/api/enquiry" className={styles.form} onSubmit={submit}>
+		<form method="post" className={styles.form} onSubmit={submit}>
 			<div className={styles.pair}>
 				<label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>
 				<label>Your email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
@@ -59,9 +64,12 @@ export function EnquiryForm() {
 			<div className={styles.trap} aria-hidden="true">
 				<label>Leave this empty<input name="companyWebsite" tabIndex={-1} autoComplete="off" /></label>
 			</div>
-			<button type="submit" disabled={status.kind === "sending"}>
+			<button type="submit" disabled={!ready || status.kind === "sending"}>
 				{status.kind === "sending" ? "Sending…" : "Send enquiry"} <RiArrowRightUpLine aria-hidden="true" />
 			</button>
+			<noscript>
+				<p className={styles.status}>Without JavaScript, email us at <a href={"mailto:" + studioEmail}>{studioEmail}</a>.</p>
+			</noscript>
 			<p role="status" className={styles.status}>
 				{status.message}
 				{status.kind === "error" && <> <a href={"mailto:" + studioEmail}>{studioEmail}</a></>}
