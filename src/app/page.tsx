@@ -109,6 +109,12 @@ export default function Home() {
 
 	return (
 		<div className="min-h-screen bg-[#f6f4ef] text-[#141413]">
+			<a
+				href="#main"
+				className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#141413] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#f6f4ef]"
+			>
+				Skip to content
+			</a>
 			{/* Sticky Navigation */}
 			<header className="sticky top-0 z-40 border-b border-[#141413]/8 bg-[#f6f4ef]/88 backdrop-blur-md">
 				<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 sm:px-8">
@@ -163,7 +169,7 @@ export default function Home() {
 				</div>
 			</header>
 
-			<main>
+			<main id="main">
 				{/* Hero */}
 				<section className="mx-auto max-w-[1200px] px-6 pt-14 pb-16 sm:px-8 lg:pt-20 lg:pb-24">
 					<div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
