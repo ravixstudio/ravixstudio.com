@@ -72,27 +72,27 @@ export default function WorkWithUsPage() {
 
 	return (
 		<div className={styles.page}>
-			<a className={styles.skipLink} href="#main">Skip to content</a>
+			<Link className={styles.skipLink} href="#main">Skip to content</Link>
 			<header className={styles.header}>
 				<nav className={styles.wrap} aria-label="Work with us">
 					<StudioBrand />
 					<div className={styles.navLinks}>
-						<a href="#work">Our work</a>
+						<Link href="#work">Our work</Link>
 						<Link href="/writing">Writing</Link>
 					</div>
-					<a className={styles.headerLink} href="#contact">Let’s talk <RiArrowRightUpLine aria-hidden="true" /></a>
+					<Link className={styles.headerLink} href="#contact">Let’s talk <RiArrowRightUpLine aria-hidden="true" /></Link>
 				</nav>
 			</header>
 
-			<main id="main" className={styles.wrap}>
+			<main id="main" className={styles.wrap} tabIndex={-1}>
 				<section className={styles.hero} aria-labelledby="hero-title">
 					<HeroMotion>
 						<p className={styles.eyebrow}><span className={styles.dots} aria-hidden="true"><i /><i /><i /></span> Work with us</p>
 						<h1 id="hero-title">Let’s build <span>your next thing.</span></h1>
 						<p className={styles.lede}>We build Mac apps, iOS apps and premium marketing websites for founders.</p>
 						<div className={styles.actions}>
-							<a className={styles.primary} href="#contact">Tell us about your project <RiArrowRightUpLine aria-hidden="true" /></a>
-							<a className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></a>
+							<Link className={styles.primary} href="#contact">Tell us about your project <RiArrowRightUpLine aria-hidden="true" /></Link>
+							<Link className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></Link>
 						</div>
 					</HeroMotion>
 				</section>
