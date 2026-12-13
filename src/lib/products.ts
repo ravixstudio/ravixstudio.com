@@ -1,46 +1,60 @@
+export type ProductId = "keytone" | "keyquite" | "moneta";
+
 export type Product = {
+	id: ProductId;
 	name: string;
 	tagline: string;
 	description: string;
 	platform: string;
-	status: "live" | "coming soon";
+	status: "live" | "waitlist";
 	href: string;
 	cta: string;
 	external: boolean;
+	accent: string;
+	surface: string;
 };
 
 export const products: Product[] = [
 	{
+		id: "keytone",
 		name: "KeyTone",
-		tagline: "The tone of your keys",
+		tagline: "Real mechanical keyboard sounds on your Mac.",
 		description:
-			"A macOS menu-bar app that plays real mechanical keyboard recordings as you type. 10 switches, a sound for every key, spatial audio.",
-		platform: "macOS · free for now",
+			"Ten recorded switches, a distinct sound for Space, Enter and Backspace, and spatial audio — all from one tiny menu-bar app.",
+		platform: "macOS 14+ · Free for now",
 		status: "live",
 		href: "https://keytone.ravixstudio.com/",
-		cta: "get keytone",
+		cta: "Download for Mac",
 		external: true,
+		accent: "#b94728",
+		surface: "#f6f4ee",
 	},
 	{
+		id: "keyquite",
 		name: "KeyQuite",
-		tagline: "Your keys, kept quiet",
+		tagline: "Auto-mute your Mac mic the moment you type.",
 		description:
-			"Mutes your microphone the moment you start typing and restores it when you stop. Works with Zoom, Meet, Teams and every other call app.",
-		platform: "macOS · free",
+			"Silences your microphone in 3 ms while you take notes on Zoom, Meet, Teams or Discord, and restores it as soon as you pause.",
+		platform: "macOS 14+ · Free",
 		status: "live",
 		href: "https://keyquite.ravixstudio.com/",
-		cta: "get keyquite",
+		cta: "Download for Mac",
 		external: true,
+		accent: "#2d5284",
+		surface: "#eef3f8",
 	},
 	{
+		id: "moneta",
 		name: "Moneta",
-		tagline: "Get paid without chasing",
+		tagline: "Get paid on time without the awkward follow-up.",
 		description:
-			"Tracks the money clients owe you, flags what is due or overdue, and drafts polite follow-ups for freelancers and small studios.",
-		platform: "iOS first",
-		status: "coming soon",
-		href: "#newsletter",
-		cta: "get notified",
-		external: false,
+			"Tracks every client due date and sends polite reminders over Email, SMS and WhatsApp so you spend less time chasing invoices.",
+		platform: "iOS first · Waitlist open",
+		status: "waitlist",
+		href: "https://moneta.ravixstudio.com/",
+		cta: "Visit Moneta",
+		external: true,
+		accent: "#0e5c3f",
+		surface: "#f6f2e9",
 	},
 ];
