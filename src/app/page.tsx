@@ -108,7 +108,7 @@ export default function Home() {
 	};
 
 	return (
-		<div className="min-h-screen bg-[#f6f4ef] text-[#141413]">
+		<div className="min-h-screen overflow-x-clip bg-[#f6f4ef] text-[#141413]">
 			<a
 				href="#main"
 				className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#141413] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#f6f4ef]"

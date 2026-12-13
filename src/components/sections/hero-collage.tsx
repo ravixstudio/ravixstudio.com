@@ -30,25 +30,25 @@ export function HeroCollage() {
 	const ktCardRotate = useTransform(smoothProgress, [0, 1], [-1, -3.5]);
 
 	const kqCardY = useTransform(smoothProgress, [0, 1], [0, -64]);
-	const kqCardX = useTransform(smoothProgress, [0, 1], [0, 18]);
-	const kqCardRotate = useTransform(smoothProgress, [0, 1], [1.2, 3.8]);
+	const kqCardX = useTransform(smoothProgress, [0, 1], [0, 10]);
+	const kqCardRotate = useTransform(smoothProgress, [0, 1], [1.2, 3.2]);
 
 	const mnCardY = useTransform(smoothProgress, [0, 1], [0, -18]);
-	const mnCardX = useTransform(smoothProgress, [0, 1], [0, -12]);
-	const mnCardRotate = useTransform(smoothProgress, [0, 1], [0.4, -1.6]);
+	const mnCardX = useTransform(smoothProgress, [0, 1], [0, -8]);
+	const mnCardRotate = useTransform(smoothProgress, [0, 1], [0.4, -1.4]);
 
 	// Scroll-driven floating app icons (orionedits.com-inspired scroll icon drift)
-	const ktIconY = useTransform(smoothProgress, [0, 1], [0, -76]);
-	const ktIconX = useTransform(smoothProgress, [0, 1], [0, -28]);
-	const ktIconRotate = useTransform(smoothProgress, [0, 1], [-8, -22]);
+	const ktIconY = useTransform(smoothProgress, [0, 1], [0, -68]);
+	const ktIconX = useTransform(smoothProgress, [0, 1], [0, -12]);
+	const ktIconRotate = useTransform(smoothProgress, [0, 1], [-6, -18]);
 
-	const kqIconY = useTransform(smoothProgress, [0, 1], [0, -92]);
-	const kqIconX = useTransform(smoothProgress, [0, 1], [0, 32]);
-	const kqIconRotate = useTransform(smoothProgress, [0, 1], [9, 24]);
+	const kqIconY = useTransform(smoothProgress, [0, 1], [0, -80]);
+	const kqIconX = useTransform(smoothProgress, [0, 1], [0, 12]);
+	const kqIconRotate = useTransform(smoothProgress, [0, 1], [6, 18]);
 
-	const mnIconY = useTransform(smoothProgress, [0, 1], [0, 44]);
-	const mnIconX = useTransform(smoothProgress, [0, 1], [0, -24]);
-	const mnIconRotate = useTransform(smoothProgress, [0, 1], [-6, 12]);
+	const mnIconY = useTransform(smoothProgress, [0, 1], [0, 38]);
+	const mnIconX = useTransform(smoothProgress, [0, 1], [0, -10]);
+	const mnIconRotate = useTransform(smoothProgress, [0, 1], [-5, 10]);
 
 	return (
 		<div
@@ -108,8 +108,8 @@ export function HeroCollage() {
 					<p className="text-[11px] font-semibold tracking-tight text-[#141413]">
 						KeyQuite
 					</p>
-					<p className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#2d5284]">
-						3 ms mute
+					<p className="font-mono text-[9.5px] tracking-[0.04em] text-[#2d5284]">
+						3ms mute
 					</p>
 				</div>
 			</motion.div>
