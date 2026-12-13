@@ -12,7 +12,7 @@ function formatPackagePrice(pkg: ServicePackage) {
 	const fmt = (n: number) => `$${n.toLocaleString("en-US")}`;
 	return pkg.maxPrice
 		? `${fmt(pkg.startingPrice)}–${fmt(pkg.maxPrice)}`
-		: `From ${fmt(pkg.startingPrice)}`;
+		: fmt(pkg.startingPrice);
 }
 
 const PILLARS = [
