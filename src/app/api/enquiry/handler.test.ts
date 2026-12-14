@@ -92,3 +92,34 @@ test("handles provider failure and limits repeat attempts", async () => {
 	equal(limited.headers.has("Retry-After"), true);
 	equal(calls, 5);
 });
+
+test("includes a live link and target date in an iOS audit enquiry", async () => {
+	const liveUrl = "https://apps.apple.com/us/app/example/id123456789";
+	const targetDate = "2028-02-29";
+	let calls = 0;
+	const handler = createEnquiryHandler(() => settings, async (_url, init) => {
+		calls++;
+		const payload = JSON.parse(String(init?.body));
+		equal(payload.textContent, `Name: Test Founder\nEmail: founder@example.test\nProject: iOS app audit\nBudget: Not provided\nLive URL: ${liveUrl}\nTarget date: ${targetDate}\n\nA timer for Mac.`);
+		return new Response(null, { status: 201 });
+	});
+	equal((await handler(request({ ...form, project: "ios-audit", liveUrl, targetDate }))).status, 200);
+	equal(calls, 1);
+});
+
+test("rejects invalid optional links and dates without sending", async () => {
+	let calls = 0;
+	const invalidFields = [
+		{ liveUrl: "javascript:alert(1)" }, { liveUrl: "https://example.test\nExtra line" },
+		{ liveUrl: "https://user:password@example.test" }, { liveUrl: "https://example.test/" + "a".repeat(2048) },
+		{ liveUrl: 123 }, { targetDate: "2027-02-29" }, { targetDate: "2028-4-1" }, { targetDate: null },
+	];
+	for (const fields of invalidFields) {
+		const handler = createEnquiryHandler(() => settings, async () => {
+			calls++;
+			return new Response(null, { status: 201 });
+		});
+		equal((await handler(request({ ...form, ...fields }))).status, 400);
+	}
+	equal(calls, 0);
+});

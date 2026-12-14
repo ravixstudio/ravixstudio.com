@@ -19,6 +19,22 @@ function readText(body: Record<string, unknown>, field: string, max: number) {
 	return value.length <= max ? value : undefined;
 }
 
+function isWebUrl(value: string) {
+	if (!/^https?:\/\//i.test(value) || /\s/.test(value)) return false;
+	try {
+		const url = new URL(value);
+		return !url.username && !url.password;
+	} catch {
+		return false;
+	}
+}
+
+function isCalendarDate(value: string) {
+	if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+	const date = new Date(value);
+	return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 async function readBody(request: Request) {
 	if (Number(request.headers.get("content-length")) > BODY_LIMIT) return null;
 	if (!request.body) return "";
@@ -89,6 +105,14 @@ export function createEnquiryHandler(config: () => DeliveryConfig, deliver = glo
 		if (!name || !email || !emailPattern.test(email) || !project || budget === undefined || !message) {
 			return reply(400, "Check your name, email, project type and message, then try again.");
 		}
+		const liveUrl = body.liveUrl === undefined ? "" : readText(body, "liveUrl", 2048);
+		if (liveUrl === undefined || (liveUrl && !isWebUrl(liveUrl))) {
+			return reply(400, "Enter a link starting with https:// or http://, or leave it blank.");
+		}
+		const targetDate = body.targetDate === undefined ? "" : readText(body, "targetDate", 10);
+		if (targetDate === undefined || (targetDate && !isCalendarDate(targetDate))) {
+			return reply(400, "Enter a valid target date, or leave it blank.");
+		}
 
 		try {
 			const response = await deliver("https://api.brevo.com/v3/smtp/email", {
@@ -105,6 +129,8 @@ export function createEnquiryHandler(config: () => DeliveryConfig, deliver = glo
 						"Email: " + email,
 						"Project: " + project.title,
 						"Budget: " + (budget || "Not provided"),
+						...(liveUrl ? ["Live URL: " + liveUrl] : []),
+						...(targetDate ? ["Target date: " + targetDate] : []),
 						"",
 						message,
 					].join("\n"),

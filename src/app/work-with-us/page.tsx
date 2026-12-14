@@ -10,6 +10,7 @@ import { HeroMotion } from "@/components/work-with-us/hero-motion";
 import { clientReviews } from "@/components/work-with-us/reviews";
 import { siteUrl } from "@/lib/site";
 import { ClientReviews } from "./client-reviews";
+import { handoverTerms, iosAudit } from "./offer-terms";
 import { PackageCard } from "./package-card";
 import { packages } from "./packages";
 import styles from "./page.module.css";
@@ -63,7 +64,7 @@ export default function WorkWithUsPage() {
 					<HeroMotion>
 						<p className={styles.eyebrow}><span className={styles.dots} aria-hidden="true"><i /><i /><i /></span> Work with us</p>
 						<h1 id="hero-title">Let’s build <span>your next thing.</span></h1>
-						<p className={styles.lede}>We build Mac apps, iOS apps and premium marketing websites for founders.</p>
+						<p className={styles.lede}>We build marketing websites and first versions of Mac apps, and improve iOS apps that are already live.</p>
 						<div className={styles.actions}>
 							<Link className={styles.primary} href="#contact">Tell us about your project <RiArrowRightUpLine aria-hidden="true" /></Link>
 							<Link className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></Link>
@@ -112,15 +113,32 @@ export default function WorkWithUsPage() {
 					</SectionHeading>
 					<div className={styles.grid}>
 						{packages.map((pkg) => (
-							<PackageCard key={pkg.title} details={pkg} />
+							<PackageCard key={pkg.id} details={pkg} />
 						))}
 					</div>
+					<section className={styles.packageOptions} aria-labelledby="audit-title">
+						<div>
+							<h3 id="audit-title">{iosAudit.title}</h3>
+							<p className={styles.label}>{iosAudit.price}</p>
+							<p>{iosAudit.scope}</p>
+							<p>{iosAudit.credit}</p>
+						</div>
+						<Link className={styles.textLink} href="#contact">Ask about the iOS audit <RiArrowRightUpLine aria-hidden="true" /></Link>
+					</section>
 					<section className={styles.packageOptions} aria-labelledby="package-options-title">
 						<div>
 							<h3 id="package-options-title">Need a different scope?</h3>
 							<p>These aren’t minimums or a fixed menu. Each package shows what’s included at that price. Ask for a custom quote, or tell us you’d like to book a call about your product.</p>
 						</div>
-						<Link className={styles.textLink} href="#contact">Let’s talk <RiArrowRightUpLine aria-hidden="true" /></Link>
+						<Link className={styles.textLink} href="#contact">Request a quote or call <RiArrowRightUpLine aria-hidden="true" /></Link>
+					</section>
+					<section className={styles.handover} aria-labelledby="handover-title">
+						<h3 id="handover-title">What we hand over.</h3>
+						<dl>
+							{handoverTerms.map(({ title, text }) => (
+								<div key={title}><dt>{title}</dt><dd>{text}</dd></div>
+							))}
+						</dl>
 					</section>
 				</section>
 
@@ -142,7 +160,7 @@ export default function WorkWithUsPage() {
 				<section id="contact" className={`${styles.section} focus:outline-none`} aria-labelledby="contact-title" tabIndex={-1}>
 					<div className={styles.contact}>
 						<SectionHeading id="contact-title" label="05 / Contact" title="Let’s talk.">
-							<p>Tell us what you have in mind, even if it’s still taking shape.</p>
+							<p>Tell us what you have in mind, even if it’s still taking shape. If you’d like a call, say so and we’ll arrange it by reply.</p>
 						</SectionHeading>
 						{showEnquiryForm ? <EnquiryForm /> : (
 							<a href={mailto} className={styles.textLink}>Say hi: {studioEmail} <RiArrowRightUpLine aria-hidden="true" /></a>

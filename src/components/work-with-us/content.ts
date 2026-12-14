@@ -2,12 +2,13 @@ export const studioEmail = "hey@ravixstudio.com";
 
 export const services = [
 	{ id: "mac", title: "Mac apps", description: "Native Mac apps that feel at home on the desktop, from focused menu-bar tools to standalone apps." },
-	{ id: "ios", title: "iOS apps", description: "A first iPhone app built around what people need it to do, with a clear path from testing to release." },
+	{ id: "ios", title: "iOS apps", description: "We help improve the design and code of an iPhone app that’s already live." },
 	{ id: "website", title: "Marketing websites", description: "Premium websites that explain your product clearly and give people a good reason to try it." },
 ] as const;
 
 export const projectTypes = [
 	...services.map(({ id, title }) => ({ id, title })),
+	{ id: "ios-audit", title: "iOS app audit" },
 	{ id: "other", title: "Something else" },
 ];
 
@@ -51,7 +52,7 @@ export const projects = [
 ] as const;
 
 export const processSteps = [
-	{ title: "Tell us what you’re building.", description: "Share the idea, who it’s for, and what you want the first version to do." },
+	{ title: "Tell us about your project.", description: "Share who it’s for and what you’d like to build or improve." },
 	{ title: "Agree on a plan.", description: "We’ll define the scope, timeline, and price before we start." },
 	{ title: "Build and ship it.", description: "You’ll see progress as we go. We’ll help you launch and hand over the work." },
 ];

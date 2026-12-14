@@ -339,8 +339,8 @@ export default function Home() {
 							<div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 								{packages.map((pkg) => (
 									<Link
-										key={pkg.title}
-										href="/work-with-us"
+										key={pkg.id}
+										href={`/work-with-us#${pkg.id}`}
 										className="group flex flex-col justify-between rounded-[18px] border border-[#141413]/9 bg-[#f6f4ef]/60 p-5 transition-colors hover:border-[#141413]/20 hover:bg-[#f6f4ef]"
 									>
 										<div>
@@ -348,7 +348,7 @@ export default function Home() {
 												{pkg.timeline}
 											</p>
 											<h4 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-[#141413] group-hover:underline">
-												{pkg.title}
+												{pkg.buyerSituation}
 											</h4>
 										</div>
 										<p className="mt-4 font-mono text-[18px] font-medium tracking-[-0.02em] text-[#141413]">
