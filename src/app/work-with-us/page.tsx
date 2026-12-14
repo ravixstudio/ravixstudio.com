@@ -100,9 +100,17 @@ export default function WorkWithUsPage() {
 					<div className={styles.workList}>
 						{projects.map((project) => (
 							<article className={styles.project} key={project.name}>
-								<div className={`${styles.projectImage} ${styles[project.imageTone]}`}>
+								<picture className={`${styles.projectImage} ${styles[project.imageTone]}`}>
+									{"compactImage" in project && (
+										<source
+											media="(max-width: 540px), (min-width: 761px) and (max-width: 940px)"
+											srcSet={project.compactImage}
+											width={1080}
+											height={1200}
+										/>
+									)}
 									<Image src={project.image} alt={project.alt} width={project.width} height={project.height} unoptimized />
-								</div>
+								</picture>
 								<div className={styles.projectCopy}>
 									<p className={styles.label}>{project.platform}</p>
 									<h3>{project.name}</h3>

@@ -121,30 +121,29 @@ html:has(.page) { scroll-behavior: auto; }
 	box-shadow: 0 8px 24px rgb(20 20 19 / 3%);
 }
 .projectImage {
-	position: relative;
+	display: block;
 	min-width: 0;
-	aspect-ratio: 1.8;
 	overflow: hidden;
 	border-radius: 16px;
 	border: 1px solid var(--line);
 }
-.projectImage img {
+.projectImage img { display: block; width: 100%; height: auto; }
+.keytone {
+	position: relative;
+	aspect-ratio: 1.5;
+	background: #f6f4ee;
+}
+.keytone img {
 	position: absolute;
-	top: 50%;
-	left: 50%;
+	inset: 0;
+	margin: auto;
 	width: auto;
-	height: 88%;
-	max-width: 88%;
-	transform: translate(-50%, -50%);
+	height: 92%;
 	border-radius: 9px;
-	object-fit: contain;
 	box-shadow: 0 8px 22px rgb(15 15 16 / 12%);
 }
-.keytone { aspect-ratio: 1.5; background: #f6f4ee; }
-.keytone img { height: 92%; }
 .keyquite { background: #eef3f8; }
 .moneta { background: #f6f2e9; }
-.moneta img { height: 92%; }
 .projectCopy { padding: 16px 20px 16px 0; }
 .projectCopy h3 { margin-block: 8px 4px; font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; }
 .projectCopy p:not(.label) { max-width: 315px; }
@@ -217,7 +216,7 @@ html:has(.page) { scroll-behavior: auto; }
 	.handover dl { grid-template-columns: 1fr; }
 	.card .index { margin-bottom: 15px; }
 	.project { gap: 3px; }
-	.keytone, .moneta { aspect-ratio: 1.1; }
+	.keytone { aspect-ratio: 1.1; }
 	.projectCopy { padding: 15px 9px 10px; }
 	.steps li { grid-template-columns: 31px 1fr; gap: 4px 7px; }
 	.steps p { grid-column: 2; }
