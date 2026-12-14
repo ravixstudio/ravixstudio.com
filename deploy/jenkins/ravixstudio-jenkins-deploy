@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 022
+
+if (( $# != 0 )) ||
+   ! IFS= read -r sha ||
+   ! IFS= read -r build ||
+   [[ ! "$sha" =~ ^[0-9a-f]{40}$ || ! "$build" =~ ^[1-9][0-9]{0,14}$ ]]; then
+  echo "Expected a full git SHA and Jenkins build number on stdin." >&2
+  exit 2
+fi
+
+cd /var/www/ravixstudio
+upload="releases/.incoming-$build-1"
+mkdir -- "$upload"
+trap 'rm -rf -- "$upload"' EXIT
+
+tar --extract --gzip --file=- --directory="$upload" --no-same-owner --no-same-permissions
+/bin/bash /usr/local/lib/ravixstudio/activate-release.sh "$sha" "$upload"
