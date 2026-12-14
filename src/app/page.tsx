@@ -6,14 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { HeroCollage } from "@/components/sections/hero-collage";
 import { ProductsSection } from "@/components/sections/products";
 import { StudioHeader } from "@/components/layout/studio-shell";
-import { packages, type ServicePackage } from "@/app/work-with-us/packages";
-
-function formatPackagePrice(pkg: ServicePackage) {
-	const fmt = (n: number) => `$${n.toLocaleString("en-US")}`;
-	return pkg.maxPrice
-		? `${fmt(pkg.startingPrice)}–${fmt(pkg.maxPrice)}`
-		: fmt(pkg.startingPrice);
-}
+import { buyerPaths } from "@/app/work-with-us/packages";
 
 const PILLARS = [
 	{
@@ -337,23 +330,19 @@ export default function Home() {
 							</div>
 
 							<div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-								{packages.map((pkg) => (
+								{buyerPaths.map((path) => (
 									<Link
-										key={pkg.title}
-										href="/work-with-us"
+										key={path.id}
+										href={`/work-with-us#${path.id}`}
 										className="group flex flex-col justify-between rounded-[18px] border border-[#141413]/9 bg-[#f6f4ef]/60 p-5 transition-colors hover:border-[#141413]/20 hover:bg-[#f6f4ef]"
 									>
 										<div>
-											<p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5c5b56]">
-												{pkg.timeline}
-											</p>
-											<h4 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-[#141413] group-hover:underline">
-												{pkg.title}
+											<h4 className="text-[17px] font-semibold tracking-[-0.02em] text-[#141413] group-hover:underline">
+												{path.title}
 											</h4>
+											<p className="mt-2 text-[14px] text-[#5c5b56]">{path.description}</p>
 										</div>
-										<p className="mt-4 font-mono text-[18px] font-medium tracking-[-0.02em] text-[#141413]">
-											{formatPackagePrice(pkg)}
-										</p>
+										<span className="mt-4 text-[14px] font-medium text-[#141413]" aria-hidden="true">See scope and pricing →</span>
 									</Link>
 								))}
 							</div>

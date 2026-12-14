@@ -46,7 +46,7 @@ export function EnquiryForm() {
 			</div>
 			<div className={styles.pair}>
 				<label>
-					What do you want to build?
+					What do you need help with?
 					<select name="project" defaultValue="" required>
 						<option value="" disabled>Select a project type</option>
 						{projectTypes.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
@@ -57,9 +57,19 @@ export function EnquiryForm() {
 					<input name="budget" maxLength={100} placeholder="A rough range is fine" />
 				</label>
 			</div>
+			<div className={styles.pair}>
+				<label>
+					<span>Live URL or App Store link <span className={styles.optional}>(optional)</span></span>
+					<input name="liveUrl" type="url" maxLength={2048} placeholder="https://" />
+				</label>
+				<label>
+					<span>Target date <span className={styles.optional}>(optional)</span></span>
+					<input name="targetDate" type="date" />
+				</label>
+			</div>
 			<label>
 				A little about your project
-				<textarea name="message" rows={4} maxLength={4000} placeholder="What are you building, and who is it for?" required />
+				<textarea name="message" rows={4} maxLength={4000} placeholder="What would you like to build or improve?" required />
 			</label>
 			<div className={styles.trap} aria-hidden="true">
 				<label>Leave this empty<input name="companyWebsite" tabIndex={-1} autoComplete="off" /></label>
