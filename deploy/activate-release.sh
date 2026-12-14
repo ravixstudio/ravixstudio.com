@@ -53,7 +53,7 @@ if ! sudo -n /usr/bin/systemctl restart ravixstudio || ! healthy; then
     fi
   else
     rm -- current
-    sudo -n /usr/bin/systemctl restart ravixstudio || true
+    sudo -n /usr/bin/systemctl stop ravixstudio || echo "Could not stop ravixstudio." >&2
     echo "No previous release to restore; check the service journal." >&2
   fi
   rm -rf -- "$release"

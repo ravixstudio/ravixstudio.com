@@ -23,7 +23,7 @@ health check to the same free loopback port.
 4. In `sudo visudo -f /etc/sudoers.d/ravixstudio-deploy`, add only:
 
    ```sudoers
-   arpit ALL=(root) NOPASSWD: /usr/bin/systemctl restart ravixstudio
+   arpit ALL=(root) NOPASSWD: /usr/bin/systemctl restart ravixstudio, /usr/bin/systemctl stop ravixstudio
    ```
 
 5. Add a dedicated GitHub Actions SSH public key to the deploy user's
@@ -39,7 +39,7 @@ The main-only workflow uploads to an incoming directory, publishes it as
 `releases/<sha>`, and atomically updates `current`. It restarts the service and
 requires an HTTP 200 on `127.0.0.1:3100/`. An unsuccessful activation restores
 the previous symlink and restarts that release. If there is no previous release,
-there is nothing to restore. A successful deployment keeps at most three releases,
+it removes the symlink and stops the service. A successful deployment keeps at most three releases,
 including the running and previous releases. Releases are immutable: to rebuild
 with different build-time settings, deploy a new SHA. An interrupted upload may
 leave a hidden `releases/.incoming-*` directory; verify no workflow is still
