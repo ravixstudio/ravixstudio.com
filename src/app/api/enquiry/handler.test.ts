@@ -123,3 +123,14 @@ test("rejects invalid optional links and dates without sending", async () => {
 	}
 	equal(calls, 0);
 });
+
+test("accepts a combined web and mobile app enquiry", async () => {
+	let calls = 0;
+	const handler = createEnquiryHandler(() => settings, async (_url, init) => {
+		calls++;
+		equal(JSON.parse(String(init?.body)).textContent.split("\n")[2], "Project: Web + mobile app");
+		return new Response(null, { status: 201 });
+	});
+	equal((await handler(request({ ...form, project: "web-mobile" }))).status, 200);
+	equal(calls, 1);
+});

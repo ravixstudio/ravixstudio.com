@@ -1,5 +1,4 @@
 import { RiCheckLine } from "@remixicon/react";
-import Image from "next/image";
 import type { ServicePackage } from "./packages";
 import styles from "./page.module.css";
 
@@ -15,11 +14,11 @@ export function PackageCard({ details }: { details: ServicePackage }) {
 
 	return (
 		<article id={details.id} aria-labelledby={`${details.id}-title`} className={`${styles.card} ${styles.packageCard} focus:outline-none`} tabIndex={-1}>
-			<h3 id={`${details.id}-title`}>{details.title}</h3>
-			<p className={styles.priceLabel}>Example scope</p>
+			<h4 id={`${details.id}-title`}>{details.title}</h4>
+			<p className={styles.priceLabel}>{details.priceLabel ?? "Example scope"}</p>
 			<p className={styles.price}>{priceLabel} <small>USD</small></p>
 			{details.description && <p className={styles.packageDescription}>{details.description}</p>}
-			<h4>What you get</h4>
+			<h5>What you get</h5>
 			<ul className={styles.deliverables} role="list">
 				{details.deliverables.map((item) => (
 					<li key={item}><RiCheckLine aria-hidden="true" />{item}</li>
@@ -29,22 +28,11 @@ export function PackageCard({ details }: { details: ServicePackage }) {
 				<div><dt>Timeline</dt><dd>{details.timeline}</dd></div>
 				<div><dt>Revisions</dt><dd>{details.revisions}</dd></div>
 			</dl>
-			<h4>Not included</h4>
+			<h5>Not included</h5>
 			<ul className={styles.exclusions}>
 				{details.notIncluded.map((item) => <li key={item}>{item}</li>)}
 			</ul>
-			{details.done && <div><h4>What done looks like</h4><p>{details.done}</p></div>}
-			<figure className={styles.packageProof}>
-				<div className={styles.proofImage}>
-					<Image src={details.proof.image} alt={details.proof.alt} width={details.proof.width} height={details.proof.height} unoptimized />
-				</div>
-				<figcaption>
-					<h4>Built at Ravix</h4>
-					<p>{details.proof.text}</p>
-					<a href={details.proof.href}>{details.proof.linkLabel}</a>
-					{details.proof.related && <div><a href={details.proof.related.href}>{details.proof.related.label}</a></div>}
-				</figcaption>
-			</figure>
+			{details.done && <div><h5>What done looks like</h5><p>{details.done}</p></div>}
 		</article>
 	);
 }

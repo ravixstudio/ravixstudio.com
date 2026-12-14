@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { StudioFooter, StudioHeader } from "@/components/layout/studio-shell";
-import { processSteps, projects, services, studioEmail } from "@/components/work-with-us/content";
+import { processSteps, projects, studioEmail } from "@/components/work-with-us/content";
 import { EnquiryForm } from "@/components/work-with-us/enquiry-form";
 import { HeroMotion } from "@/components/work-with-us/hero-motion";
 import { clientReviews } from "@/components/work-with-us/reviews";
@@ -12,11 +12,11 @@ import { siteUrl } from "@/lib/site";
 import { ClientReviews } from "./client-reviews";
 import { handoverTerms, iosAudit } from "./offer-terms";
 import { PackageCard } from "./package-card";
-import { packages } from "./packages";
+import { buyerPaths } from "./packages";
 import styles from "./page.module.css";
 
 const title = "Work with us | Ravix Studio";
-const description = "Ravix Studio builds Mac apps, iOS apps and premium marketing websites for founders. See what we’ve built and tell us about your project.";
+const description = "Ravix Studio builds full websites, web apps, native iOS and Mac apps, and paired web and mobile apps with a shared back end.";
 const pagePath = "/work-with-us";
 const ogImage = "/work-with-us/og.png";
 
@@ -64,7 +64,7 @@ export default function WorkWithUsPage() {
 					<HeroMotion>
 						<p className={styles.eyebrow}><span className={styles.dots} aria-hidden="true"><i /><i /><i /></span> Work with us</p>
 						<h1 id="hero-title">Let’s build <span>your next thing.</span></h1>
-						<p className={styles.lede}>We build marketing websites and first versions of Mac apps, and improve iOS apps that are already live.</p>
+						<p className={styles.lede}>We build full websites and web apps, native iOS and Mac apps, or a web and mobile app that work together.</p>
 						<div className={styles.actions}>
 							<Link className={styles.primary} href="#contact">Tell us about your project <RiArrowRightUpLine aria-hidden="true" /></Link>
 							<Link className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></Link>
@@ -75,11 +75,12 @@ export default function WorkWithUsPage() {
 				<section className={styles.section} aria-labelledby="services-title">
 					<SectionHeading id="services-title" label="01 / Services" title="What we build." />
 					<div className={styles.grid}>
-						{services.map((service, index) => (
-							<article className={styles.card} key={service.id}>
+						{buyerPaths.map((path, index) => (
+							<article className={styles.card} key={path.id}>
 								<p className={styles.index}>0{index + 1}</p>
-								<h3>{service.title}</h3>
-								<p>{service.description}</p>
+								<h3 id={`${path.id}-overview`}>{path.title}</h3>
+								<p>{path.description}</p>
+								<Link className={styles.textLink} href={`#${path.id}`} aria-describedby={`${path.id}-overview`}>See scope and pricing <RiArrowDownLine aria-hidden="true" /></Link>
 							</article>
 						))}
 					</div>
@@ -111,9 +112,15 @@ export default function WorkWithUsPage() {
 					<SectionHeading id="packages-title" label="03 / Packages" title="A place to start.">
 						<p>These prices are estimates. We’ll talk through your project and agree on the exact price together before work begins.</p>
 					</SectionHeading>
-					<div className={styles.grid}>
-						{packages.map((pkg) => (
-							<PackageCard key={pkg.id} details={pkg} />
+					<div className={styles.buyerPaths}>
+						{buyerPaths.map((path) => (
+							<section key={path.id} id={path.id} aria-labelledby={`${path.id}-title`} tabIndex={-1} className={`${styles.buyerPath} focus:outline-none`}>
+								<h3 id={`${path.id}-title`}>{path.title}</h3>
+								<p>{path.description}</p>
+								<div className={styles.packageGrid}>
+									{path.packages.map((pkg) => <PackageCard key={pkg.id} details={pkg} />)}
+								</div>
+							</section>
 						))}
 					</div>
 					<section className={styles.packageOptions} aria-labelledby="audit-title">
