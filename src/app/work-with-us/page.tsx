@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { StudioFooter, StudioHeader } from "@/components/layout/studio-shell";
+import { SelectedWork } from "@/components/sections/selected-work";
 import { processSteps, projects, studioEmail } from "@/components/work-with-us/content";
 import { EnquiryForm } from "@/components/work-with-us/enquiry-form";
 import { HeroMotion } from "@/components/work-with-us/hero-motion";
@@ -87,16 +88,29 @@ export default function WorkWithUsPage() {
 					</div>
 				</section>
 
-				<section id="work" className={`${styles.section} focus:outline-none`} aria-labelledby="work-title" tabIndex={-1}>
+				<SelectedWork>
+					Explore three concept sites to see how we approach design and development. Looking for a site of your own? Start with our{" "}
+					<Link href="#website-path" className="font-medium text-foreground underline underline-offset-4">marketing website package</Link>.
+				</SelectedWork>
+
+				<section className={styles.section} aria-labelledby="work-title">
 					<SectionHeading id="work-title" label="02 / Case studies" title="What we’ve built.">
 						<p>These are our own products. Here’s a look at what went into them.</p>
 					</SectionHeading>
 					<div className={styles.workList}>
 						{projects.map((project) => (
 							<article className={styles.project} key={project.name}>
-								<div className={`${styles.projectImage} ${styles[project.imageTone]}`}>
+								<picture className={`${styles.projectImage} ${styles[project.imageTone]}`}>
+									{"compactImage" in project && (
+										<source
+											media="(max-width: 540px), (min-width: 761px) and (max-width: 940px)"
+											srcSet={project.compactImage}
+											width={1080}
+											height={1200}
+										/>
+									)}
 									<Image src={project.image} alt={project.alt} width={project.width} height={project.height} unoptimized />
-								</div>
+								</picture>
 								<div className={styles.projectCopy}>
 									<p className={styles.label}>{project.platform}</p>
 									<h3>{project.name}</h3>

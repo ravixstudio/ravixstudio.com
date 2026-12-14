@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { HeroCollage } from "@/components/sections/hero-collage";
 import { ProductsSection } from "@/components/sections/products";
+import { SelectedWork } from "@/components/sections/selected-work";
 import { StudioHeader } from "@/components/layout/studio-shell";
 import { RavixMark } from "@/components/icons/ravix-mark";
 import { buyerPaths } from "@/app/work-with-us/packages";
@@ -248,6 +249,10 @@ export default function Home() {
 					</div>
 				</section>
 
+				<div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+					<SelectedWork>Three original website concepts, designed and built in-house for three very different businesses.</SelectedWork>
+				</div>
+
 				{/* Product Exhibition Chapters */}
 				<ProductsSection />
 
@@ -419,6 +424,9 @@ export default function Home() {
 							<a href="#products" className="hover:text-[#f6f4ef]">
 								Products
 							</a>
+							<Link href="/work" className="hover:text-[#f6f4ef]">
+								Work
+							</Link>
 							<a
 								href="https://github.com/ravixstudio"
 								target="_blank"
