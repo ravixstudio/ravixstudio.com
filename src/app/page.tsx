@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { HeroCollage } from "@/components/sections/hero-collage";
 import { ProductsSection } from "@/components/sections/products";
 import { StudioHeader } from "@/components/layout/studio-shell";
+import { RavixMark } from "@/components/icons/ravix-mark";
 import { buyerPaths } from "@/app/work-with-us/packages";
 
 const PILLARS = [
@@ -410,7 +411,10 @@ export default function Home() {
 					</div>
 
 					<div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.11em] text-[#8f8d87] sm:flex-row sm:items-center">
-						<span>© {new Date().getFullYear()} Ravix Studio</span>
+						<span className="inline-flex items-center gap-2.5">
+							<RavixMark className="h-6 w-6 shrink-0" onDark />
+							© {new Date().getFullYear()} Ravix Studio
+						</span>
 						<div className="flex flex-wrap items-center gap-4">
 							<a href="#products" className="hover:text-[#f6f4ef]">
 								Products
