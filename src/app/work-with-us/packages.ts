@@ -3,7 +3,6 @@ export type ServicePackage = {
 	title: string;
 	startingPrice: number;
 	maxPrice?: number;
-	priceLabel?: string;
 	description?: string;
 	deliverables: readonly string[];
 	timeline: string;
@@ -68,7 +67,6 @@ const packages = [
 		id: "web-mobile-mvp",
 		title: "Web + mobile app · MVP",
 		startingPrice: 12000,
-		priceLabel: "Proposed starting estimate",
 		description: "Start with one core workflow on the web and on mobile. We use React Native or Capacitor.js for the mobile app, depending on what it needs to do. Both apps use one shared back end so there’s one source of truth for your data.",
 		deliverables: [
 			"A short plan and screen designs for one core workflow",
