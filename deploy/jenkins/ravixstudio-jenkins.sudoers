@@ -1,0 +1,1 @@
+jenkins ALL=(arpit) NOPASSWD: /usr/local/sbin/ravixstudio-jenkins-deploy ""

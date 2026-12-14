@@ -1,0 +1,80 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<flow-definition>
+  <description>Build and deploy ravixstudio.com from main on the Contabo VPS.</description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition">
+    <script><![CDATA[
+pipeline {
+    agent {
+        node {
+            label 'built-in'
+            customWorkspace '/var/lib/jenkins/workspace/ravixstudio.com'
+        }
+    }
+
+    triggers {
+        githubPush()
+    }
+
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timeout(time: 30, unit: 'MINUTES')
+    }
+
+    environment {
+        SITE_ENV = 'production'
+        WORK_WITH_US_LAUNCH = 'true'
+        NEXT_PUBLIC_GA_MEASUREMENT_ID = 'G-VMPY1KW4KH'
+    }
+
+    stages {
+        stage('Checkout main') {
+            steps {
+                deleteDir()
+                git branch: 'main',
+                    credentialsId: 'f2227dff-702d-4689-96f5-901e14fb3493',
+                    url: 'git@github.com:ravixstudio/ravixstudio.com.git'
+            }
+        }
+
+        stage('Build and test') {
+            steps {
+                sh '''#!/bin/bash
+set -euo pipefail
+export PATH="/var/lib/jenkins/.bun/bin:$PATH"
+test "$(bun --version)" = '1.4.5'
+bun install --frozen-lockfile
+bun test
+bun run build
+cp -a public .next/standalone/
+cp -a .next/static .next/standalone/.next/
+'''
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''#!/bin/bash
+set -euo pipefail
+sha=$(git rev-parse HEAD)
+archive=$(mktemp "$WORKSPACE/.ravix-release.XXXXXXXX")
+trap 'rm -f -- "$archive"' EXIT
+tar -C .next/standalone -czf "$archive" .
+{
+    printf '%s\\n%s\\n' "$sha" "$BUILD_NUMBER"
+    cat -- "$archive"
+} | sudo -n -u arpit /usr/local/sbin/ravixstudio-jenkins-deploy
+'''
+            }
+        }
+    }
+}
+    ]]></script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>

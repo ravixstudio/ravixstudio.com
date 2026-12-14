@@ -6,11 +6,11 @@ Confirm that 3100 is unused. Do not change Moosebot's crontab, files or listener
 If 3100 is occupied, update both nginx templates, the systemd unit, and the release
 health check to the same free loopback port.
 
-## Service and GitHub
+## Service
 
 1. Install Node.js 22 at `/usr/bin/node` on the VPS (or adjust `ExecStart`).
-   The Actions runner and VPS must have compatible Linux architecture and native
-   library versions for the standalone artifact.
+   Jenkins builds the standalone artifact on the VPS. For the manual Actions
+   fallback, the runner and VPS must have compatible architecture and native libraries.
 2. Create the release root: `sudo install -d -o arpit -g arpit -m 0755 /var/www/ravixstudio /var/www/ravixstudio/releases`.
    Install `ravixstudio.service` as root in `/etc/systemd/system/`, then run
    `sudo systemctl daemon-reload` and `sudo systemctl enable ravixstudio`.
@@ -26,18 +26,60 @@ health check to the same free loopback port.
    arpit ALL=(root) NOPASSWD: /usr/bin/systemctl restart ravixstudio, /usr/bin/systemctl stop ravixstudio
    ```
 
-5. Add a dedicated GitHub Actions SSH public key to the deploy user's
-   `authorized_keys`. Restrict forwarding and PTY for that key (`restrict`).
-   Configure repository secrets `DEPLOY_SSH_KEY` (the private key),
-   `DEPLOY_HOST` (`13.140.209.157`), `DEPLOY_USER` (`arpit` for this rule),
-   and `DEPLOY_KNOWN_HOSTS` (known_hosts entry for the same host, fingerprint
-   verified from a trusted SSH session). Set the three build-time repository
-   Variables documented in `ravixstudio.env.example`; do not put Brevo credentials
-   in repository Variables or the bundle.
+## Jenkins (automatic deploys from main)
 
-The main-only workflow uploads to an incoming directory, publishes it as
-`releases/<sha>`, and atomically updates `current`. It restarts the service and
-requires an HTTP 200 on `127.0.0.1:3100/`. An unsuccessful activation restores
+Install Bun as the Jenkins service account, not as root:
+
+```sh
+sudo -u jenkins -H env BUN_INSTALL=/var/lib/jenkins/.bun \
+  bash -o pipefail -c 'curl -fsSL https://bun.sh/install | bash -s -- bun-v1.4.5'
+sudo -u jenkins -H /var/lib/jenkins/.bun/bin/bun --version
+```
+
+Install the trusted scripts and the no-argument sudoers rule from a reviewed
+checkout, not from the Jenkins workspace:
+
+```sh
+sudo install -d -o root -g root -m 0755 /usr/local/lib/ravixstudio
+sudo install -o root -g root -m 0755 deploy/activate-release.sh /usr/local/lib/ravixstudio/activate-release.sh
+sudo install -o root -g root -m 0755 deploy/jenkins/ravixstudio-jenkins-deploy /usr/local/sbin/ravixstudio-jenkins-deploy
+sudo visudo -cf deploy/jenkins/ravixstudio-jenkins.sudoers
+sudo install -o root -g root -m 0440 deploy/jenkins/ravixstudio-jenkins.sudoers /etc/sudoers.d/ravixstudio-jenkins
+sudo visudo -c
+```
+
+Create the Pipeline job `ravixstudio.com` from `deploy/jenkins/config.xml`.
+The job is pinned to the VPS's `built-in` node and
+`/var/lib/jenkins/workspace/ravixstudio.com`. Confirm that node has an available
+executor, Node.js 22, and sufficient build RAM and disk. Confirm the configured
+GitHub SSH credential can read this repository, the GitHub host key is trusted,
+and push events are sent to `https://ci.ravixstudio.com/github-webhook/`.
+Run **Build Now** once to verify the Pipeline and register its trigger; the job
+only checks out `main`. Build-time values are in the XML; Brevo credentials stay
+in the systemd runtime file, never in Jenkins or the artifact.
+
+The wrapper accepts only a commit SHA, a build number and a standalone archive
+on stdin. Jenkins reads its own workspace and streams the archive; the wrapper
+unpacks it as `arpit` into `releases/.incoming-<build>-1` and calls the root-owned
+activation script. Restrict this job and its inputs to trusted Jenkins users
+  and commits: the resulting application runs as `arpit`.
+
+## GitHub Actions (manual fallback)
+
+`Deploy Ravix Studio` is dispatch-only and accepts `main`. For this fallback,
+add a dedicated SSH public key to `arpit`'s `authorized_keys` with `restrict`.
+Configure repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_USER`, and
+`DEPLOY_KNOWN_HOSTS` (verify the fingerprint from a trusted SSH session). Set the
+build-time repository Variables documented in `ravixstudio.env.example`. Do not
+dispatch the fallback while Jenkins is deploying.
+
+## Release activation
+
+Both deployers upload to an incoming directory. The activation script publishes
+it as `releases/<sha>`, atomically updates `current`, restarts the service, and
+requires an HTTP 200 on `127.0.0.1:3100/`. Before the first Jenkins run, confirm
+that any existing `current` is a relative symlink to `releases/<full-sha>`.
+An unsuccessful activation restores
 the previous symlink and restarts that release. If there is no previous release,
 it removes the symlink and stops the service. A successful deployment keeps at most three releases,
 including the running and previous releases. Releases are immutable: to rebuild
@@ -63,11 +105,15 @@ using it before removing it.
    For approved cutover, use `nginx-ravixstudio.conf` and a Certbot certificate
    named `ravixstudio.com` covering both apex and www. To prepare TLS before
    the DNS switch, use DNS-01 through an approved Cloudflare credential; HTTP-01
-   cannot validate while those names still resolve to Vercel. Configure automatic
-   renewal and verify it. Restore the production `SITE_URL`, restart, and
-   verify both names against the VPS before switching DNS.
+   cannot validate while those names still resolve to Vercel. Once both names
+   point to the VPS and are reachable on port 80, an HTTP-only nginx vhost for
+   those names can bootstrap the certificate with
+   `sudo certbot certonly --nginx --cert-name ravixstudio.com -d ravixstudio.com -d www.ravixstudio.com`.
+   Then enable the TLS vhost, test the nginx configuration before reloading,
+   and verify HTTPS and Certbot renewal. Restore the production `SITE_URL`
+   and restart the service.
 
 The VPS is shared: a service restart can interrupt requests briefly, and a VPS
-outage affects the sites and Moosebot. Build in CI to avoid using VPS RAM for
-compilation. Keep Vercel running through cutover to cover cached DNS and allow
-rollback. Check renewal, disk and memory headroom before approving the switch.
+outage affects the sites and Moosebot. Jenkins builds on the VPS, so check
+available disk and RAM before enabling automatic builds. Keep Vercel running
+through cutover to cover cached DNS and allow rollback.
