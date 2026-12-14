@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RavixMark } from "@/components/icons/ravix-mark";
 
 type StudioHeaderProps = {
 	ctaHref?: string;
@@ -21,11 +22,7 @@ export function StudioHeader({
 					href="/"
 					className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#141413]"
 				>
-					<span className="inline-flex gap-1" aria-hidden="true">
-						<span className="h-1.5 w-1.5 rounded-full bg-[#b94728]" />
-						<span className="h-1.5 w-1.5 rounded-full bg-[#2d5284]" />
-						<span className="h-1.5 w-1.5 rounded-full bg-[#0e5c3f]" />
-					</span>
+					<RavixMark className="h-7 w-7 shrink-0" />
 					Ravix Studio
 				</Link>
 
@@ -81,7 +78,8 @@ export function StudioFooter({ showRss = false }: StudioFooterProps) {
 		<footer className="bg-[#141413] text-[#f6f4ef]">
 			<div className="mx-auto max-w-[1200px] px-6 py-10 sm:px-8">
 				<div className="flex flex-col items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.11em] text-[#8f8d87] sm:flex-row sm:items-center">
-					<Link href="/" className="hover:text-[#f6f4ef]">
+					<Link href="/" className="inline-flex items-center gap-2.5 hover:text-[#f6f4ef]">
+						<RavixMark className="h-6 w-6 shrink-0" onDark />
 						© {new Date().getFullYear()} Ravix Studio
 					</Link>
 					<nav
