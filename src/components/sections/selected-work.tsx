@@ -65,8 +65,8 @@ export function WorkGrid({ heading: Heading = "h3" }: { heading?: "h2" | "h3" })
 
 export function SelectedWork({ children }: { children: ReactNode }) {
 	return (
-		<section id="work" aria-labelledby="selected-work-title" tabIndex={-1} className="border-t border-foreground/9 py-14 lg:py-24">
-			<div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+		<section aria-labelledby="selected-work-title" className="border-t border-foreground/9 py-14 lg:py-24">
+			<header id="work" tabIndex={-1} className="mb-8 flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<p className={headingLabel}>Website portfolio</p>
 					<h2 id="selected-work-title" className="mt-3 text-[34px] font-medium leading-[1.06] tracking-[-0.035em] sm:text-[42px]">Selected work</h2>
@@ -75,7 +75,7 @@ export function SelectedWork({ children }: { children: ReactNode }) {
 				<Link href="/work" className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/14 bg-white/80 px-4 text-sm font-medium hover:bg-white ${focusRing}`}>
 					View portfolio <RiArrowRightLine size={16} aria-hidden="true" />
 				</Link>
-			</div>
+			</header>
 			<WorkGrid />
 		</section>
 	);

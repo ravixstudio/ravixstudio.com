@@ -69,7 +69,7 @@ export default function WorkWithUsPage() {
 						<p className={styles.lede}>We build full websites and web apps, native iOS and Mac apps, or a web and mobile app that work together.</p>
 						<div className={styles.actions}>
 							<Link className={styles.primary} href="#contact">Tell us about your project <RiArrowRightUpLine aria-hidden="true" /></Link>
-							<Link className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></Link>
+							<a className={styles.secondary} href="#work">See our work <RiArrowDownLine aria-hidden="true" /></a>
 						</div>
 					</HeroMotion>
 				</section>
