@@ -120,18 +120,20 @@ export default function WorkWithUsPage() {
 								<div className={styles.packageGrid}>
 									{path.packages.map((pkg) => <PackageCard key={pkg.id} details={pkg} />)}
 								</div>
+								{path.id === "app-path" && (
+									<section className={styles.packageOptions} aria-labelledby="audit-title">
+										<div>
+											<h4 id="audit-title">{iosAudit.title}</h4>
+											<p className={styles.label}>{iosAudit.price}</p>
+											<p>{iosAudit.scope}</p>
+											<p>{iosAudit.credit}</p>
+										</div>
+										<Link className={styles.textLink} href="#contact">Ask about the iOS audit <RiArrowRightUpLine aria-hidden="true" /></Link>
+									</section>
+								)}
 							</section>
 						))}
 					</div>
-					<section className={styles.packageOptions} aria-labelledby="audit-title">
-						<div>
-							<h3 id="audit-title">{iosAudit.title}</h3>
-							<p className={styles.label}>{iosAudit.price}</p>
-							<p>{iosAudit.scope}</p>
-							<p>{iosAudit.credit}</p>
-						</div>
-						<Link className={styles.textLink} href="#contact">Ask about the iOS audit <RiArrowRightUpLine aria-hidden="true" /></Link>
-					</section>
 					<section className={styles.packageOptions} aria-labelledby="package-options-title">
 						<div>
 							<h3 id="package-options-title">Need a different scope?</h3>
