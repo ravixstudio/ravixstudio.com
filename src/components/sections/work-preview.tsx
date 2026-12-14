@@ -2,20 +2,29 @@
 
 import { RiPlayMiniFill, RiStopMiniFill } from "@remixicon/react";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 const previewSizes = "(min-width: 1264px) 390px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw";
 
 export function WorkPreview({ slug, name, alt }: { slug: string; name: string; alt: string }) {
-	const [requested, setRequested] = useState(false);
-	const [playing, setPlaying] = useState(false);
-	const [failed, setFailed] = useState(false);
+	const videoRef = useRef<HTMLVideoElement>(null);
+	const [status, setStatus] = useState<"idle" | "loading" | "playing" | "failed">("idle");
+	const requested = status === "loading" || status === "playing";
 	const file = `/work/${slug}`;
 
 	function togglePreview() {
-		setRequested(!requested);
-		setPlaying(false);
-		setFailed(false);
+		if (requested) {
+			setStatus("idle");
+			return;
+		}
+
+		// Mount on demand, but keep play() inside the user gesture for Safari.
+		flushSync(() => setStatus("loading"));
+		const video = videoRef.current;
+		video?.play().catch(() => {
+			if (videoRef.current === video) setStatus("failed");
+		});
 	}
 
 	return (
@@ -27,15 +36,15 @@ export function WorkPreview({ slug, name, alt }: { slug: string; name: string; a
 				</picture>
 				{requested && (
 					<video
+						ref={videoRef}
 						src={`${file}-preview.webm`}
-						autoPlay
 						muted
 						loop
 						playsInline
 						aria-hidden="true"
-						onPlaying={() => setPlaying(true)}
-						onError={() => { setRequested(false); setPlaying(false); setFailed(true); }}
-						className={`absolute inset-0 h-full w-full ${playing ? "opacity-100" : "opacity-0"}`}
+						onPlaying={() => setStatus("playing")}
+						onError={() => setStatus("failed")}
+						className={`absolute inset-0 h-full w-full ${status === "playing" ? "opacity-100" : "opacity-0"}`}
 					/>
 				)}
 			</div>
@@ -48,7 +57,7 @@ export function WorkPreview({ slug, name, alt }: { slug: string; name: string; a
 					{requested ? <RiStopMiniFill size={17} aria-hidden="true" /> : <RiPlayMiniFill size={17} aria-hidden="true" />}
 					{requested ? "Stop preview" : "Play preview"}<span className="sr-only"> for {name}</span>
 				</button>
-				{failed && <span role="status" className="text-xs text-[var(--muted)]">Preview unavailable.</span>}
+				{status === "failed" && <span role="status" className="text-xs text-[var(--muted)]">Preview unavailable.</span>}
 			</div>
 		</div>
 	);
