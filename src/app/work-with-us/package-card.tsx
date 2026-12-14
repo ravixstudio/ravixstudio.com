@@ -15,7 +15,7 @@ export function PackageCard({ details }: { details: ServicePackage }) {
 	return (
 		<article id={details.id} aria-labelledby={`${details.id}-title`} className={`${styles.card} ${styles.packageCard} focus:outline-none`} tabIndex={-1}>
 			<h4 id={`${details.id}-title`}>{details.title}</h4>
-			<p className={styles.priceLabel}>{details.priceLabel ?? "Example scope"}</p>
+			<p className={styles.priceLabel}>Example scope</p>
 			<p className={styles.price}>{priceLabel} <small>USD</small></p>
 			{details.description && <p className={styles.packageDescription}>{details.description}</p>}
 			<h5>What you get</h5>
