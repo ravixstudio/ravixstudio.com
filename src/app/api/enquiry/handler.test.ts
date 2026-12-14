@@ -5,9 +5,10 @@ import { createEnquiryHandler } from "./handler";
 const settings = { enabled: true, to: "inbox@example.test", key: "mock" };
 const form = { name: "Test Founder", email: "founder@example.test", project: "mac", message: "A timer for Mac." };
 
-function request(body: unknown) {
+function request(body: unknown, headers?: HeadersInit) {
 	return new Request("http://localhost/api/enquiry", {
 		method: "POST",
+		headers,
 		body: JSON.stringify(body),
 	});
 }
@@ -91,6 +92,18 @@ test("handles provider failure and limits repeat attempts", async () => {
 	equal(limited.status, 429);
 	equal(limited.headers.has("Retry-After"), true);
 	equal(calls, 5);
+});
+
+test("limits by nginx's client address first, with a Vercel fallback", async () => {
+	const handler = createEnquiryHandler(() => settings, async () => new Response(null, { status: 201 }));
+	const nginxIp = "192.0.2.1";
+	const vercelIp = "192.0.2.2";
+	for (let attempt = 0; attempt < 5; attempt++) {
+		equal((await handler(request(form, { "x-real-ip": nginxIp, "x-vercel-forwarded-for": vercelIp }))).status, 200);
+	}
+	equal((await handler(request(form, { "x-real-ip": nginxIp }))).status, 429);
+	equal((await handler(request(form, { "x-vercel-forwarded-for": vercelIp }))).status, 200);
+	equal((await handler(request(form, { "x-vercel-forwarded-for": nginxIp + ", " + vercelIp }))).status, 429);
 });
 
 test("includes a live link and target date in an iOS audit enquiry", async () => {

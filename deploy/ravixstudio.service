@@ -1,0 +1,18 @@
+[Unit]
+Description=Ravix Studio standalone Next.js
+After=network.target
+
+[Service]
+Type=simple
+User=arpit
+WorkingDirectory=/var/www/ravixstudio/current
+EnvironmentFile=/etc/ravixstudio/ravixstudio.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3100
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

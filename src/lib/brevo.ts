@@ -57,7 +57,7 @@ export async function subscribeToNewsletter(
 			email,
 			includeListIds: [listId],
 			templateId: confirmTemplateId,
-			redirectionUrl: `${siteUrl}/newsletter/confirmed`,
+			redirectionUrl: new URL("/newsletter/confirmed", process.env.SITE_URL?.trim() || siteUrl).href,
 			attributes: { SOURCE: source },
 		}),
 	});
