@@ -51,7 +51,8 @@ function SectionHeading({ id, label, title, children }: {
 }
 
 export default function WorkWithUsPage() {
-	const showEnquiryForm = process.env.VERCEL_ENV !== "production" || process.env.WORK_WITH_US_LAUNCH === "true";
+	const environment = process.env.VERCEL_ENV ?? process.env.SITE_ENV;
+	const showEnquiryForm = environment !== "production" || process.env.WORK_WITH_US_LAUNCH === "true";
 	const mailto = "mailto:" + studioEmail;
 
 	return (

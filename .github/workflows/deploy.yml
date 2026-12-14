@@ -1,0 +1,56 @@
+name: Deploy Ravix Studio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ravixstudio-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Build standalone bundle
+        env:
+          SITE_ENV: ${{ vars.SITE_ENV || 'production' }}
+          WORK_WITH_US_LAUNCH: ${{ vars.WORK_WITH_US_LAUNCH }}
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+        run: |
+          bun run build
+          cp -a public .next/standalone/
+          cp -a .next/static .next/standalone/.next/
+      - name: Upload and activate release
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          : "${DEPLOY_SSH_KEY:?}" "${DEPLOY_HOST:?}" "${DEPLOY_USER:?}" "${DEPLOY_KNOWN_HOSTS:?}"
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          eval "$(ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null' EXIT
+          ssh-add - <<< "$DEPLOY_SSH_KEY"
+          ssh_opts=(-o BatchMode=yes -o StrictHostKeyChecking=yes)
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          upload="releases/.incoming-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ssh "${ssh_opts[@]}" -- "$target" mkdir -- "/var/www/ravixstudio/$upload"
+          rsync -az -e "ssh ${ssh_opts[*]}" .next/standalone/ "$target:/var/www/ravixstudio/$upload/"
+          ssh "${ssh_opts[@]}" -- "$target" bash -s -- "$GITHUB_SHA" "$upload" < deploy/activate-release.sh

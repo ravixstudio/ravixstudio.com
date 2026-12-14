@@ -70,8 +70,9 @@ export function createEnquiryHandler(config: () => DeliveryConfig, deliver = glo
 		for (const [source, entry] of rate) {
 			if (entry.expires <= now) rate.delete(source);
 		}
-		// Vercel sets this header at the proxy; other hosts share a fallback bucket.
-		const source = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim().slice(0, 64) || "unknown";
+		const source = [request.headers.get("x-real-ip"), request.headers.get("x-vercel-forwarded-for")]
+			.map((ip) => ip?.split(",")[0]?.trim().slice(0, 64))
+			.find(Boolean) || "unknown";
 		const entry = rate.get(source);
 		if ((entry && entry.count >= 5) || (!entry && rate.size >= MAX_SOURCES)) {
 			return reply(429, "Too many attempts. Please wait a few minutes and try again.", {
