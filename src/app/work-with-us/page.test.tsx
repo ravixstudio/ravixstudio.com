@@ -1,4 +1,4 @@
-import { doesNotMatch, match } from "node:assert/strict";
+import { doesNotMatch, match, ok } from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import WorkWithUsPage from "./page";
@@ -6,7 +6,12 @@ import WorkWithUsPage from "./page";
 test("links the selected concept work to the marketing website package and portfolio", () => {
 	const html = renderToStaticMarkup(<WorkWithUsPage />);
 	match(html, /href="#work"[^>]*>See our work/);
-	match(html, /<section id="work"[^>]*>[\s\S]*?<h2[^>]*>Selected work<\/h2>[\s\S]*?href="#website-path"[^>]*>marketing website package<\/a>[\s\S]*?href="\/work"[^>]*>View portfolio/);
+	const intro = html.match(/<header id="work"[^>]*tabindex="-1"[^>]*>([\s\S]*?)<\/header>/i)?.[1];
+	ok(intro);
+	match(intro, /<h2[^>]*>Selected work<\/h2>/);
+	match(intro, /href="#website-path"[^>]*>marketing website package<\/a>/);
+	match(intro, /href="\/work"[^>]*>View portfolio/);
+	doesNotMatch(intro, /<article/);
 });
 
 test("places the iOS audit after the refresh inside the native app path", () => {
