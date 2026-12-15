@@ -199,18 +199,14 @@ export function HeroCollage() {
 				transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
 				className="absolute right-3 bottom-1 z-10 w-[62%] overflow-hidden rounded-[22px] border border-[#141413]/10 bg-white p-1.5 shadow-[0_30px_72px_rgba(20,20,19,0.14)] sm:right-4"
 			>
-				<div className="relative">
-					<Image
-						src="/showcase/moneta-showcase.png"
-						alt="Moneta payment tracking and polite follow-up preview"
-						width={1120}
-						height={700}
-						className="h-auto w-full rounded-[15px] object-cover"
-					/>
-					<span className="absolute top-2.5 right-2.5 rounded-full border border-[#0e5c3f]/25 bg-white/92 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.09em] text-[#0e5c3f] shadow-sm backdrop-blur-sm">
-						Coming soon
-					</span>
-				</div>
+				<Image
+					src="/work-with-us/moneta.webp"
+					alt="Moneta’s dashboard and overdue payments on iPhone"
+					width={1600}
+					height={950}
+					sizes="(max-width: 640px) 62vw, 360px"
+					className="h-auto w-full rounded-[15px]"
+				/>
 			</motion.div>
 		</div>
 	);
