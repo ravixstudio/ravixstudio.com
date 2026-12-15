@@ -180,19 +180,14 @@ function ProductChapter({
 			)}
 
 			{product.id === "moneta" && (
-				<div className="relative">
-					<Image
-						src="/showcase/moneta-showcase.png"
-						alt="Moneta payment dashboard, polite follow-up draft, and ledger summary preview"
-						width={1120}
-						height={700}
-						className="h-auto w-full rounded-[16px] shadow-[0_22px_48px_rgba(20,20,19,0.14)]"
-					/>
-					<div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#0e5c3f]/25 bg-white/92 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[#0e5c3f] shadow-sm backdrop-blur-sm">
-						<span className="h-1.5 w-1.5 rounded-full bg-[#0e5c3f]" />
-						Preview · Coming soon
-					</div>
-				</div>
+				<Image
+					src="/showcase/moneta-promo.webp"
+					alt="Moneta — Know what you’re owed. The iPhone dashboard shows expected and received payments."
+					width={1024}
+					height={500}
+					unoptimized
+					className="relative h-auto w-full rounded-[16px] shadow-[0_22px_48px_rgba(20,20,19,0.14)]"
+				/>
 			)}
 		</motion.div>
 	);

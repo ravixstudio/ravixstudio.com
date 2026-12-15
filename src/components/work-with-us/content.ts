@@ -41,7 +41,7 @@ export const projects = [
 		description: "Helps freelancers see what they’re owed and follow up on late payments.",
 		built: "An iPhone-first app built with React Native and Expo, with a backend for payment tracking and reminders.",
 		href: "https://moneta.ravixstudio.com/",
-		alt: "Moneta’s payment queue and a WhatsApp follow-up for an overdue sample payment",
+		alt: "Moneta’s iPhone dashboard showing expected income, payments received and today’s queue",
 		image: "/work-with-us/moneta.webp",
 		compactImage: "/work-with-us/moneta-compact.webp",
 		imageTone: "moneta",
