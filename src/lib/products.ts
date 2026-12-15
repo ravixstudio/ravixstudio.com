@@ -42,7 +42,7 @@ export const products: Product[] = [
 		tagline: "Type on calls. Heard by no one.",
 		description:
 			"Silences your microphone in 3 milliseconds the moment you start typing, and restores your exact volume when you pause. Works in Zoom, Meet, and Teams.",
-		platform: "macOS 14+ · Free",
+		platform: "macOS 14+ · $4.99, 14-day free trial",
 		status: "live",
 		href: "https://keyquite.ravixstudio.com/",
 		cta: "Download for Mac",
