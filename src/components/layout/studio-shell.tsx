@@ -108,6 +108,18 @@ export function StudioFooter({ showRss = false }: StudioFooterProps) {
 								RSS
 							</a>
 						)}
+						<Link href="/pricing" className="hover:text-[#f6f4ef]">
+							Pricing
+						</Link>
+						<Link href="/terms" className="hover:text-[#f6f4ef]">
+							Terms
+						</Link>
+						<Link href="/privacy" className="hover:text-[#f6f4ef]">
+							Privacy
+						</Link>
+						<Link href="/refunds" className="hover:text-[#f6f4ef]">
+							Refunds
+						</Link>
 						<a
 							href="mailto:hey@ravixstudio.com"
 							className="hover:text-[#f6f4ef]"
