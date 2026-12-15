@@ -53,8 +53,8 @@ const apps = [
 	{
 		name: "Moneta",
 		platform: "iOS · Coming soon",
-		price: "Waitlist",
-		billing: "Pricing not announced yet",
+		price: "Coming soon",
+		billing: "iOS waitlist",
 		details:
 			"Invoice and payment tracking app for freelancers and small teams. Join the waitlist for early access.",
 		href: "https://moneta.ravixstudio.com/",
@@ -69,7 +69,7 @@ export default function PricingPage() {
 			eyebrow="Pricing"
 			titleLead="Simple"
 			titleAccent="pricing."
-			subtitle="Small, focused apps sold as straightforward one-time purchases — no subscriptions, no lock-in."
+			subtitle="Straightforward pricing for Ravix Studio apps — our macOS utilities are sold as one-time purchases with a 14-day free trial."
 			updated="15 December 2026"
 		>
 			<div className="grid gap-4 sm:grid-cols-2">
