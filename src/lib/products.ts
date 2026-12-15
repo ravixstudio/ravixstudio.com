@@ -59,7 +59,7 @@ export const products: Product[] = [
 		tagline: "Collect payments faster without awkward follow-ups.",
 		description:
 			"Expected-income tracking and polite automated reminders over Email, SMS, and WhatsApp — built for freelancers, indie makers, and small agencies.",
-		platform: "Web & iOS · Coming soon",
+		platform: "Web & iOS",
 		status: "coming-soon",
 		href: "https://moneta.ravixstudio.com/demo",
 		cta: "Try interactive demo",
